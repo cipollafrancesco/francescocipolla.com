@@ -23,7 +23,25 @@ const personJsonLd = {
             '@id': 'https://francescocipolla.com/#person',
             name: 'Francesco Cipolla',
             url: 'https://francescocipolla.com',
-            jobTitle: 'Senior Frontend Engineer',
+            jobTitle: 'Freelance Web Developer & Digital Product Partner',
+            description:
+                'Freelance web developer and digital product partner. Builds websites, web apps, and automation for businesses, professional practices, and startups, remotely and in person in Trapani and its province, Sicily.',
+            knowsAbout: [
+                'Web development',
+                'Frontend engineering',
+                'React',
+                'Next.js',
+                'TypeScript',
+                'Website design',
+                'Web applications',
+                'Business automation',
+                'Local SEO',
+            ],
+            areaServed: {
+                '@type': 'AdministrativeArea',
+                name: 'Trapani',
+                containedInPlace: { '@type': 'AdministrativeArea', name: 'Sicilia' },
+            },
             sameAs: [siteLinks.linkedin, siteLinks.github],
         },
         {

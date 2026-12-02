@@ -32,6 +32,22 @@ export default function sitemap(): MetadataRoute.Sitemap {
                 changeFrequency: 'monthly' as const,
                 priority: route === '' ? 1 : 0.75,
             })),
+            // The lead-generation landing. Ranked above the portfolio pages: it is
+            // the page meant to be found. `/web-trapani/privacy` is left out on
+            // purpose (it is `noindex`). The alternates give search engines the
+            // it/en pair explicitly; the page's own metadata says the same.
+            {
+                url: absoluteLocalizedUrl(locale, '/web-trapani'),
+                lastModified: now,
+                changeFrequency: 'monthly' as const,
+                priority: 0.9,
+                alternates: {
+                    languages: {
+                        it: absoluteLocalizedUrl('it', '/web-trapani'),
+                        en: absoluteLocalizedUrl('en', '/web-trapani'),
+                    },
+                },
+            },
             ...projectRoutes,
         ]
     })
