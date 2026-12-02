@@ -37,6 +37,17 @@ Every user-facing route lives under `src/app/[lang]/`. Locales are `it` (default
 
 Its `matcher` excludes anything containing a dot, so static assets never cost a middleware invocation. That's why **route slugs must not contain dots** — `dpulses-2-0` is deliberately dash-only. Asset folders under `public/projects/` match the slug exactly; keep it that way rather than reintroducing a slug→folder mapping.
 
+### Layout groups: `(site)` and `(landing)`
+
+Under `[lang]/`, two route groups split the chrome without changing any URL:
+
+- `[lang]/layout.tsx` is minimal and shared: locale validation (`notFound`), `HtmlLangSync`, `ConsentBanner`, `generateStaticParams`.
+- `(site)/` holds the portfolio (home, `projects`, `books`, `contacts`, `services`, `blog`) with the full `Header`, `Footer` and skip link in `(site)/layout.tsx`.
+- `(landing)/` holds the lead-generation landing at `/{lang}/web-trapani` (+ `/privacy`), with its own minimal top bar and footer in `(landing)/layout.tsx`.
+- `template.tsx` lives inside each group (`(landing)/template.tsx` re-exports the `(site)` one) so it wraps the page but not the fixed header.
+
+**The landing must stay self-contained.** From `/{lang}/web-trapani` and `/{lang}/web-trapani/privacy` the only allowed hrefs are in-page anchors, paths under `/{lang}/web-trapani`, `mailto:` and the Cal.com embed. No header/footer nav, `/projects/*`, `/contacts`, home, or social links; case-study cards there are static. The `LanguageSwitcher` is fine because it swaps only the locale segment of the current path. The landing slug is locale-neutral (`web-trapani`) and, like every slug, has no dots. Its privacy page is `noindex` and kept out of `sitemap.ts`. Its copy lives under `landing` in `site.ts`; its social card is the route handler `web-trapani/og/route.tsx` (a file-convention `opengraph-image` gets a hashed URL under `[lang]`, so naming it in metadata would 404). Re-check the hrefs after touching it (see BACKLOG L1).
+
 ### Copy and project content live in one file
 
 `src/content/site.ts` (~1.5k lines) is the single source of truth for **all** UI strings, page metadata, and project case studies, keyed by locale under `siteContent: Record<Locale, SiteContent>`. **The Italian literal `it` is the schema** — `SiteContent` is derived from it (`typeof it`, with a few fields restated where inference is too narrow or too wide), so adding a string means adding it to `it` and then to `en`, which fails to compile until you do. Don't hand-maintain a parallel type. Helpers exported from the same file: `getLocalizedProjects/getLocalizedProject/getProjectSlugs(locale)`, `localizedPath(locale, path)`, `absoluteLocalizedUrl(locale, path)`, `baseUrl`.
