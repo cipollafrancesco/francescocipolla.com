@@ -1,16 +1,24 @@
 'use client'
 
-import { useActionState, useEffect, useRef } from 'react'
+import { useActionState, useEffect, useRef, type ReactNode } from 'react'
 import { ArrowRight, CheckCircle } from 'lucide-react'
 import { submitContactForm } from '@/app/[lang]/(site)/contacts/actions'
 import { contactTopics } from '@/lib/contact-schema'
 import { Button } from '@/components/ui/Button'
-import { trackEvent } from '@/lib/analytics'
+import { trackEvent, type AnalyticsEvent } from '@/lib/analytics'
 import type { SiteContent } from '@/content/site'
 
 interface ContactFormProps {
     form: SiteContent['contact']['form']
     lang: string
+    /** Which event a successful send reports. The landing page passes its own so
+     *  its leads are not folded into the contacts page's numbers. */
+    submitEvent?: AnalyticsEvent
+    /** Where the message came from; travels with it to the email body so a lead
+     *  can be traced to the page that produced it. A short slug, not free text. */
+    source?: string
+    /** Rendered just above the submit button, e.g. a consent line. */
+    consent?: ReactNode
 }
 
 const inputClasses =
@@ -18,16 +26,22 @@ const inputClasses =
 const labelClasses = 'block text-xs font-semibold uppercase tracking-[0.12em] text-gray-500'
 const errorClasses = 'mt-1.5 text-xs text-red-600'
 
-export function ContactForm({ form, lang }: ContactFormProps) {
+export function ContactForm({
+    form,
+    lang,
+    submitEvent = 'contact_form_submit',
+    source,
+    consent,
+}: ContactFormProps) {
     const [state, formAction, isPending] = useActionState(submitContactForm, null)
     const trackedRef = useRef(false)
 
     useEffect(() => {
         if (state?.ok && !trackedRef.current) {
             trackedRef.current = true
-            trackEvent('contact_form_submit', { locale: lang })
+            trackEvent(submitEvent, { locale: lang })
         }
-    }, [state?.ok, lang])
+    }, [state?.ok, lang, submitEvent])
 
     if (state?.ok) {
         return (
@@ -50,6 +64,7 @@ export function ContactForm({ form, lang }: ContactFormProps) {
 
     return (
         <form action={formAction} noValidate>
+            {source && <input type="hidden" name="source" value={source} />}
             {/* Honeypot — hidden from users, catches bots */}
             <div className="hidden" aria-hidden="true">
                 <label htmlFor="cf-website">Website</label>
@@ -169,6 +184,8 @@ export function ContactForm({ form, lang }: ContactFormProps) {
                     {form.errors.generic}
                 </p>
             )}
+
+            {consent && <div className="mt-5 text-xs leading-5 text-gray-600">{consent}</div>}
 
             <div className="mt-6">
                 <Button

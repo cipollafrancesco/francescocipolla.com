@@ -16,6 +16,8 @@ export type AnalyticsEvent =
     | 'language_switch'
     | 'case_study_click'
     | 'contact_form_submit'
+    | 'landing_view'
+    | 'lead_form_submit'
 
 export function hasAnalyticsConsent() {
     if (typeof document === 'undefined') return false

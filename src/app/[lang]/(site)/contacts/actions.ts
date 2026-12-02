@@ -45,6 +45,11 @@ export async function submitContactForm(
         message: (formData.get('message') as string | null) ?? '',
         website: (formData.get('website') as string | null) ?? '',
     }
+    // Which page the message came from. Not part of the schema because it is
+    // metadata for the email, not user input to validate: constrained to a short
+    // slug so it can never carry anything but a label into the body.
+    const rawSource = (formData.get('source') as string | null) ?? ''
+    const source = /^[a-z0-9-]{1,40}$/.test(rawSource) ? rawSource : null
 
     // Honeypot check — silently succeed to not signal the bot
     if (raw.website) {
@@ -81,6 +86,7 @@ export async function submitContactForm(
                 `Nome: ${name}`,
                 `Email: ${email}`,
                 company ? `Azienda: ${company}` : null,
+                source ? `Origine: ${source}` : null,
                 `Tipo di esigenza: ${topic}`,
                 '',
                 message,
