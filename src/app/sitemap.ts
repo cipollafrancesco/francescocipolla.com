@@ -21,7 +21,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
         return [
             // `/services` is not ranked above the rest: nothing on the site links
-            // to it (neither `Header.tsx` nor the footer in `[lang]/layout.tsx`),
+            // to it (neither `Header.tsx` nor the footer in `[lang]/(site)/layout.tsx`),
             // so advertising it as the second-most-important page contradicted
             // the site's own navigation. It stays listed — it's a complete page
             // meant to be linked directly — just not privileged. Raise the

@@ -2,7 +2,7 @@
 
 import { useActionState, useEffect, useRef } from 'react'
 import { ArrowRight, CheckCircle } from 'lucide-react'
-import { submitContactForm } from '@/app/[lang]/contacts/actions'
+import { submitContactForm } from '@/app/[lang]/(site)/contacts/actions'
 import { contactTopics } from '@/lib/contact-schema'
 import { Button } from '@/components/ui/Button'
 import { trackEvent } from '@/lib/analytics'

@@ -88,7 +88,7 @@ Gallery media is not committed — `public/projects/*/gallery/**` binaries are g
 
 ### Contact form
 
-`src/app/[lang]/contacts/actions.ts` is a server action: zod validation (`src/lib/contact-schema.ts`) → Resend. It returns **error codes** (`'required'`, `'email_invalid'`, `'message_too_short'`, `'message_too_long'`), not messages — the client maps them to localized copy in `ContactForm`'s `getFieldError`. A `website` honeypot field silently returns success. Submissions are also IP-rate-limited in-process by `src/lib/rate-limit.ts` — a per-instance deterrent, not a durable defence; see the note at the top of that file.
+`src/app/[lang]/(site)/contacts/actions.ts` is a server action: zod validation (`src/lib/contact-schema.ts`) → Resend. It returns **error codes** (`'required'`, `'email_invalid'`, `'message_too_short'`, `'message_too_long'`), not messages — the client maps them to localized copy in `ContactForm`'s `getFieldError`. A `website` honeypot field silently returns success. Submissions are also IP-rate-limited in-process by `src/lib/rate-limit.ts` — a per-instance deterrent, not a durable defence; see the note at the top of that file.
 
 ## Styling conventions
 
@@ -108,7 +108,7 @@ Note `useSectionScrollFade` flattens its `useTransform` output ranges under redu
 
 Note the asymmetry `dur()` exists to preserve: collapse the _duration_, don't disable the trigger. Dropping `whileInView` under reduced motion leaves variant-driven styles stuck at their unanimated values, which has already silently broken contrast once.
 
-Route transitions are the exception to "framer-motion throughout": `app/[lang]/template.tsx` is a Server Component and the fade-and-rise is the `.page-enter` CSS class in `globals.css`, so navigation costs no client JS.
+Route transitions are the exception to "framer-motion throughout": `app/[lang]/(site)/template.tsx` (re-exported by the landing group's own) is a Server Component and the fade-and-rise is the `.page-enter` CSS class in `globals.css`, so navigation costs no client JS.
 
 ## Browsing the site
 

@@ -72,7 +72,7 @@ section {
 }
 
 /* ── Route transition (U3) ────────────────────────────────────────
-   Driven by `app/[lang]/template.tsx`. Next remounts a `template` on every
+   Driven by `app/[lang]/(site)/template.tsx` (and the landing group's, which re-exports it). Next remounts a `template` on every
    navigation, so the animation replays each time without any JS to schedule
    it — the element is simply new. `ease-out` is cubic-bezier(0, 0, 0.58, 1),
    the same curve framer-motion's `easeOut` uses, so the motion is unchanged

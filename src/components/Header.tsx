@@ -27,7 +27,7 @@ const Header = ({ lang, copy }: HeaderProps) => {
         // `/services` is deliberately absent, and the footer nav mirrors this list
         // rather than extending it — so the page is intentionally unlinked from
         // the site, reached by direct link instead. It stays in `sitemap.ts` at
-        // standard priority. Restore it here and in `[lang]/layout.tsx` together.
+        // standard priority. Restore it here and in `[lang]/(site)/layout.tsx` together.
         { href: `/${lang}/contacts`, label: copy.nav.contacts },
     ]
 
