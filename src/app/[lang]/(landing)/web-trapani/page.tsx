@@ -1,25 +1,11 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
-import {
-    AppWindow,
-    ArrowRight,
-    ArrowUpRight,
-    Briefcase,
-    Globe,
-    Mail,
-    Rocket,
-    Smartphone,
-    Sparkles,
-    Store,
-    UtensilsCrossed,
-} from 'lucide-react'
-import { BookingEmphasisCard } from '@/components/BookingEmphasisCard'
+import { ArrowRight } from 'lucide-react'
 import CalEmbed from '@/components/CalEmbed'
 import { CompanyLogoMarquee } from '@/components/CompanyLogoMarquee'
 import { ContactForm } from '@/components/ContactForm'
 import { HeroContourField } from '@/components/HeroContourField'
 import { InspectableProjectImage } from '@/components/InspectableProjectImage'
-import { ProcessProgressSteps } from '@/components/ProcessProgressSteps'
 import { ProfileTiltCard } from '@/components/ProfileTiltCard'
 import { Reveal } from '@/components/Reveal'
 import { TrackedLink } from '@/components/TrackedLink'
@@ -43,16 +29,6 @@ import { withLocaleMetadata } from '@/lib/metadata'
 interface LandingPageProps {
     params: Promise<{ lang: string }>
 }
-
-const capabilityIcons: Record<string, typeof Globe> = {
-    websites: Globe,
-    webApps: AppWindow,
-    mobile: Smartphone,
-    ai: Sparkles,
-}
-
-/** Same order as `copy.audiences`. */
-const audienceIcons = [Store, Briefcase, UtensilsCrossed, Rocket]
 
 const profileImageSrc = '/profile/me.webp'
 
@@ -91,9 +67,14 @@ export default async function LandingPage({ params }: LandingPageProps) {
     const casesHref = '#case-studies'
     const privacyHref = localizedPath(lang, '/web-trapani/privacy')
     const jsonLd = buildLandingJsonLd(lang, landing)
+    // The landing picks its own subset, order and one-line summaries; a slug that
+    // matches no project is dropped rather than rendered half-empty.
+    const cases = landing.cases.items.flatMap(({ slug, summary }) => {
+        const project = content.projects.find((item) => item.slug === slug)
+        return project ? [{ project, summary }] : []
+    })
     const form = {
         ...content.contact.form,
-        eyebrow: landing.form.eyebrow,
         title: landing.form.title,
         intro: landing.form.intro,
         success: landing.form.success,
@@ -126,9 +107,6 @@ export default async function LandingPage({ params }: LandingPageProps) {
                                 <p className="mt-6 max-w-2xl text-lg leading-8 text-gray-700 md:text-xl">
                                     {landing.hero.lead}
                                 </p>
-                                <p className="mt-3 max-w-2xl text-base leading-7 text-gray-600">
-                                    {landing.hero.secondary}
-                                </p>
                                 <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-5">
                                     <TrackedLink
                                         href={bookingHref}
@@ -136,7 +114,7 @@ export default async function LandingPage({ params }: LandingPageProps) {
                                         eventParams={{ locale: lang, location: 'landing_hero' }}
                                         className={buttonClasses({ className: 'sm:w-fit' })}
                                     >
-                                        {content.common.cta.book}
+                                        {landing.hero.ctaBook}
                                         <ArrowRight className="h-4 w-4" />
                                     </TrackedLink>
                                     <ButtonLink
@@ -144,12 +122,11 @@ export default async function LandingPage({ params }: LandingPageProps) {
                                         variant="secondary"
                                         className="sm:w-fit"
                                     >
-                                        {content.common.cta.seePastWork}{' '}
-                                        <ArrowUpRight className="h-4 w-4" />
+                                        {landing.hero.ctaWork}
                                     </ButtonLink>
                                 </div>
                                 <p className="mt-3 text-sm text-gray-500">
-                                    {content.common.cta.bookMicrocopy}
+                                    {landing.hero.microcopy}
                                 </p>
                             </Reveal>
                         </div>
@@ -164,217 +141,82 @@ export default async function LandingPage({ params }: LandingPageProps) {
 
                 <Section
                     id="services"
-                    eyebrow={landing.serviceIntro.eyebrow}
-                    title={landing.serviceIntro.title}
-                    description={landing.serviceIntro.description}
-                    className="border-b border-black py-16 md:py-28"
+                    title={landing.services.title}
+                    className="border-b border-black py-16 md:py-24"
                 >
-                    <div className="grid border-l border-t border-black md:grid-cols-2">
-                        {landing.audiences.map((audience, index) => {
-                            const Icon = audienceIcons[index]
-                            return (
-                                <Reveal
-                                    key={audience.title}
-                                    delay={index * 0.06}
-                                    className="h-full"
-                                >
-                                    <article className="group flex h-full flex-col border-b border-r border-black bg-white p-6 transition-colors duration-300 hover:bg-gray-50 md:p-8">
-                                        {Icon && (
-                                            <Icon
-                                                className="h-6 w-6 text-black"
-                                                aria-hidden="true"
-                                            />
-                                        )}
-                                        <h3 className="mt-5 text-xl font-black leading-tight tracking-tight md:text-2xl">
-                                            {audience.title}
-                                        </h3>
-                                        <p className="mt-3 text-base leading-7 text-gray-600">
-                                            {audience.situation}
-                                        </p>
-                                    </article>
-                                </Reveal>
-                            )
-                        })}
-                    </div>
-                    <Reveal delay={0.2}>
-                        <div className="mt-8 flex flex-col items-start justify-between gap-5 md:mt-10 md:flex-row md:items-center md:gap-8">
-                            <div className="max-w-2xl">
-                                <p className="text-lg font-black tracking-tight md:text-xl">
-                                    {landing.serviceIntro.ctaHelperTitle}
-                                </p>
-                                <p className="mt-1.5 text-sm leading-6 text-gray-600 md:text-base">
-                                    {landing.serviceIntro.ctaHelper}
-                                </p>
-                            </div>
-                            <TrackedLink
-                                href={bookingHref}
-                                event="booking_cta_click"
-                                eventParams={{ locale: lang, location: 'landing_services' }}
-                                className={buttonClasses({ className: 'shrink-0' })}
+                    <dl className="border-t border-black">
+                        {landing.services.items.map((item) => (
+                            <div
+                                key={item.name}
+                                className="grid gap-1 border-b border-black py-5 md:grid-cols-[1fr_1.4fr] md:items-baseline md:gap-8 md:py-6"
                             >
-                                {landing.serviceIntro.ctaLabel}
-                                <ArrowRight className="h-4 w-4" />
-                            </TrackedLink>
-                        </div>
-                    </Reveal>
-                </Section>
-
-                <Section
-                    eyebrow={landing.capabilities.eyebrow}
-                    title={landing.capabilities.title}
-                    description={landing.capabilities.description}
-                    className="border-b border-black py-16 md:py-28"
-                >
-                    <div className="grid border-l border-t border-black sm:grid-cols-2">
-                        {landing.capabilities.items.map((item, index) => {
-                            const Icon = capabilityIcons[item.key]
-                            return (
-                                <Reveal key={item.key} delay={index * 0.06} className="h-full">
-                                    <div className="group flex h-full flex-col border-b border-r border-black p-6 transition-colors duration-300 hover:bg-gray-50 md:p-8">
-                                        {Icon && (
-                                            <Icon
-                                                className="h-6 w-6 text-black"
-                                                aria-hidden="true"
-                                            />
-                                        )}
-                                        <h3 className="mt-5 text-xl font-black tracking-tight md:text-2xl">
-                                            {item.name}
-                                        </h3>
-                                        <p className="mt-2 text-sm leading-6 text-gray-600">
-                                            {item.description}
-                                        </p>
-                                    </div>
-                                </Reveal>
-                            )
-                        })}
-                    </div>
+                                <dt className="text-2xl font-black tracking-tight md:text-3xl">
+                                    {item.name}
+                                </dt>
+                                <dd className="text-base leading-7 text-gray-600 md:text-lg">
+                                    {item.description}
+                                </dd>
+                            </div>
+                        ))}
+                    </dl>
                 </Section>
 
                 <section
                     id="case-studies"
-                    className="border-b border-black bg-black py-16 text-white [overflow-y:clip] md:py-24"
+                    className="border-b border-black bg-black py-16 text-white md:py-24"
                 >
                     <div className="mx-auto max-w-6xl px-5 md:px-8">
-                        <Reveal className="grid gap-5 md:grid-cols-[0.75fr_1.25fr] md:items-end">
-                            <div>
-                                <Eyebrow tone="dark">{landing.cases.eyebrow}</Eyebrow>
-                                <h2 className="mt-4 text-3xl font-black tracking-tight md:text-5xl">
-                                    {landing.cases.title}
-                                </h2>
-                            </div>
-                            <p className="max-w-2xl text-base leading-7 text-gray-300 md:text-lg">
-                                {landing.cases.description}
-                            </p>
-                        </Reveal>
-                    </div>
-                    {/* Static cards: no link to the project pages on purpose. */}
-                    <div className="mt-12 flex snap-x snap-mandatory gap-5 overflow-x-auto scroll-smooth px-[max(1.25rem,calc((100vw-72rem)/2+2rem))] pb-8 pt-2 md:gap-8">
-                        {content.projects.map((project, index) => (
-                            <Reveal
-                                key={project.slug}
-                                delay={index * 0.05}
-                                className="min-w-[88vw] snap-start md:min-w-[720px] lg:min-w-[840px]"
-                            >
-                                <article className="overflow-hidden rounded-lg border border-white/15 bg-white text-black shadow-[0_24px_90px_rgba(0,0,0,0.38)]">
-                                    <div className="border-b border-black/10 bg-neutral-100 px-4 py-3">
-                                        <div className="flex gap-1.5" aria-hidden="true">
-                                            <span className="h-2.5 w-2.5 rounded-full bg-black/20" />
-                                            <span className="h-2.5 w-2.5 rounded-full bg-black/20" />
-                                            <span className="h-2.5 w-2.5 rounded-full bg-black/20" />
-                                        </div>
-                                    </div>
-                                    <div className="bg-neutral-100 p-3 md:p-4">
+                        <h2 className="text-3xl font-black tracking-tight md:text-5xl">
+                            {landing.cases.title}
+                        </h2>
+                        {/* Static cards: no link to the project pages on purpose. */}
+                        <div className="mt-12 grid gap-x-8 gap-y-12 md:grid-cols-2">
+                            {cases.map(({ project, summary }) => (
+                                <Reveal key={project.slug}>
+                                    <article>
                                         <InspectableProjectImage
                                             src={project.image}
                                             alt={project.title}
-                                            sizes="(min-width: 1024px) 840px, 88vw"
+                                            sizes="(min-width: 1152px) 528px, (min-width: 768px) 46vw, 90vw"
                                         />
-                                    </div>
-                                    <div className="border-t border-black/10 p-5 md:p-6">
-                                        <div className="flex flex-wrap items-center gap-2 text-xs font-semibold uppercase tracking-[0.18em] text-gray-500">
-                                            <span>0{index + 1}</span>
-                                            <span aria-hidden="true">/</span>
-                                            <span>{project.client}</span>
-                                            <span aria-hidden="true">/</span>
-                                            <span>{project.year}</span>
-                                        </div>
-                                        <p className="mt-2 max-w-2xl text-sm leading-6 text-gray-700">
-                                            {project.showcaseOutcome ?? project.outcome}
+                                        <h3 className="mt-5 text-xl font-black tracking-tight">
+                                            {project.title}
+                                        </h3>
+                                        <p className="mt-1 text-base leading-7 text-gray-300">
+                                            {summary}
                                         </p>
-                                    </div>
-                                </article>
-                            </Reveal>
-                        ))}
+                                    </article>
+                                </Reveal>
+                            ))}
+                        </div>
                     </div>
                 </section>
 
-                <Section
-                    eyebrow={landing.process.eyebrow}
-                    title={landing.process.title}
-                    className="border-b border-black"
-                >
-                    <ProcessProgressSteps steps={landing.process.steps} />
-                </Section>
-
-                <section className="border-b border-black bg-white py-16 md:py-24">
-                    <div className="mx-auto grid max-w-6xl gap-8 px-5 md:grid-cols-[320px_1fr] md:px-8 lg:grid-cols-[340px_1fr] lg:gap-12">
-                        <Reveal className="mx-auto w-full max-w-[280px] md:max-w-none">
+                <section className="border-b border-black py-16 md:py-24">
+                    <div className="mx-auto grid max-w-6xl gap-8 px-5 md:grid-cols-[260px_1fr] md:items-center md:gap-12 md:px-8">
+                        <Reveal className="w-full max-w-[220px] md:max-w-none">
                             <ProfileTiltCard
                                 src={profileImageSrc}
                                 alt={landing.profile.imageAlt}
-                                sizes="(min-width: 1024px) 340px, (min-width: 768px) 320px, 280px"
-                                caption={
-                                    <>
-                                        <span>{landing.profile.imageCaption}</span>
-                                        <span aria-hidden="true">/</span>
-                                    </>
-                                }
+                                sizes="(min-width: 768px) 260px, 220px"
+                                caption={<span>{landing.profile.imageCaption}</span>}
                             />
                         </Reveal>
-
-                        <Reveal delay={0.08} className="flex flex-col justify-center">
-                            <Eyebrow>{landing.profile.eyebrow}</Eyebrow>
-                            <h2 className="mt-4 max-w-2xl text-3xl font-black tracking-tight md:text-5xl">
+                        <Reveal delay={0.08}>
+                            <h2 className="text-3xl font-black tracking-tight md:text-5xl">
                                 {landing.profile.title}
                             </h2>
-                            <p className="mt-6 max-w-3xl text-lg leading-8 text-gray-700">
+                            <p className="mt-5 max-w-2xl text-lg leading-8 text-gray-700 md:text-xl">
                                 {landing.profile.description}
                             </p>
-                            <div className="mt-8 grid border border-black md:grid-cols-3">
-                                {landing.profile.stats.map((stat) => (
-                                    <div
-                                        key={stat.label}
-                                        className="border-b border-black p-4 last:border-b-0 md:border-b-0 md:border-r md:last:border-r-0"
-                                    >
-                                        <p className="text-3xl font-black tracking-tight">
-                                            {stat.value}
-                                        </p>
-                                        <p className="mt-1 text-xs leading-5 text-gray-600">
-                                            {stat.label}
-                                        </p>
-                                    </div>
-                                ))}
-                            </div>
-                            <div className="mt-6">
-                                <TrackedLink
-                                    href={bookingHref}
-                                    event="booking_cta_click"
-                                    eventParams={{ locale: lang, location: 'landing_profile' }}
-                                    className="inline-flex items-center gap-2 px-1 py-2 text-sm font-semibold text-black underline underline-offset-4 transition-opacity hover:opacity-60"
-                                >
-                                    {content.common.cta.tellProject}{' '}
-                                    <ArrowRight className="h-4 w-4" />
-                                </TrackedLink>
-                            </div>
                         </Reveal>
                     </div>
                 </section>
 
                 <Section
                     id="faq"
-                    eyebrow={landing.faq.eyebrow}
                     title={landing.faq.title}
-                    className="border-b border-black"
+                    className="border-b border-black py-16 md:py-24"
                 >
                     <div className="max-w-3xl border-t border-black">
                         {landing.faq.items.map((item) => (
@@ -387,55 +229,38 @@ export default async function LandingPage({ params }: LandingPageProps) {
 
                 <Section
                     id="booking"
-                    eyebrow={landing.booking.eyebrow}
                     title={landing.booking.title}
                     description={landing.booking.description}
-                    className="border-b border-black"
+                    className="border-b border-black py-16 md:py-24"
                 >
                     <TrackOnView
                         event="calendar_section_view"
                         params={{ locale: lang, location: 'landing_booking' }}
                     />
-                    <div className="mt-10 grid gap-6 lg:grid-cols-[0.75fr_1.25fr]">
-                        <BookingEmphasisCard>
-                            <Eyebrow tone="dark">{landing.booking.callDuration}</Eyebrow>
-                            <p className="mt-4 text-3xl font-black tracking-tight md:text-4xl">
-                                {content.common.cta.book}
-                            </p>
-                            <p className="mt-4 text-sm leading-7 text-gray-300">
-                                {landing.booking.callIntro}
-                            </p>
-                            <p className="mt-4 text-xs text-gray-400">
-                                {content.common.cta.bookMicrocopy}
-                            </p>
-                            <p className="mt-6 text-sm">
-                                <a
-                                    href="#contact-form"
-                                    className="underline underline-offset-4 transition-opacity hover:opacity-70"
-                                >
-                                    {landing.booking.formLinkLabel}
-                                </a>
-                            </p>
-                        </BookingEmphasisCard>
-                        <div className="overflow-hidden rounded-lg border border-gray-200">
-                            <CalEmbed calLink="francescocipolla/free-intro-call-30-minutes" />
-                        </div>
+                    <div className="overflow-hidden rounded-lg border border-gray-200">
+                        <CalEmbed calLink="francescocipolla/free-intro-call-30-minutes" />
                     </div>
+                    <p className="mt-6 text-sm">
+                        <a
+                            href="#contact-form"
+                            className="font-semibold underline underline-offset-4 transition-opacity hover:opacity-60"
+                        >
+                            {landing.booking.formLinkLabel}
+                        </a>
+                    </p>
                 </Section>
 
                 <Section id="contact-form" className="py-16 md:py-24">
                     <div className="grid gap-10 lg:grid-cols-2 lg:gap-16">
                         <Reveal>
-                            <Eyebrow className="mb-5">{landing.form.eyebrow}</Eyebrow>
                             <h2 className="text-3xl font-black tracking-tight md:text-5xl">
                                 {landing.form.title}
                             </h2>
-                            <p className="mt-5 max-w-2xl text-base leading-7 text-gray-600 md:text-lg">
+                            <p className="mt-5 text-base leading-7 text-gray-600 md:text-lg">
                                 {landing.form.intro}
                             </p>
-                            <p className="mt-6 flex flex-wrap items-center gap-2 text-sm text-gray-600">
-                                <Mail className="h-4 w-4" aria-hidden="true" />
-                                <span>{landing.form.emailLead}</span>
+                            <p className="mt-2 text-base leading-7 text-gray-600 md:text-lg">
+                                {landing.form.emailLead}{' '}
                                 <a
                                     href={`mailto:${siteLinks.email}`}
                                     className="font-semibold text-black underline underline-offset-4 transition-opacity hover:opacity-60"

@@ -1,6 +1,6 @@
 # Francesco Cipolla, freelance web developer in Trapani
 
-> Francesco Cipolla is a freelance web developer and digital product partner. He builds websites, landing pages, web apps, and automation for local businesses, professional practices, hospitality venues, retail, and startups in Trapani and its province (Sicily, Italy). He works remotely and, when useful, in person in the province of Trapani.
+> Francesco Cipolla is a freelance web developer and digital product partner. He builds websites, web apps, mobile apps, and automation for local businesses, professional practices, hospitality venues, retail, and startups in Trapani and its province (Sicily, Italy). He works remotely and, when useful, in person in the province of Trapani.
 
 ## Who
 
@@ -10,9 +10,10 @@
 
 ## What
 
-- Websites and landing pages for local businesses and professional practices (lawyers, accountants, doctors, architects)
+- Websites for local businesses and professional practices (lawyers, accountants, doctors, architects)
 - Websites for restaurants, B&Bs, wineries, accommodation, and shops
 - Web apps, customer portals, and MVPs for startups and digital products
+- Mobile apps for iPhone and Android
 - Automation of repetitive work (requests, quotes, data)
 - Improvement of existing websites
 

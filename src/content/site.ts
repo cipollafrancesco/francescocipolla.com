@@ -438,9 +438,9 @@ const it = {
                 'Consulenza digitale, siti web per aziende, applicazioni web e automazioni per trasformare visite, processi e idee in risultati concreti.',
         },
         landing: {
-            title: 'Sviluppatore web freelance a Trapani - Siti web per attività e professionisti',
+            title: 'Siti web a Trapani - Francesco Cipolla, sviluppatore freelance',
             description:
-                'Siti web, landing page e applicazioni per attività locali, studi professionali, ristoranti, strutture ricettive e startup di Trapani e provincia. Prima call gratuita, da remoto o in presenza.',
+                'Realizzo siti web, web app e app mobile per negozi, studi, ristoranti e B&B di Trapani e provincia. Prima call gratuita.',
         },
         landingPrivacy: {
             title: 'Informativa privacy - Sviluppatore web a Trapani',
@@ -748,182 +748,119 @@ const it = {
             ],
         },
         hero: {
-            eyebrow: 'Sviluppatore web freelance · Trapani e provincia',
-            title: 'Un sito web che porta clienti alla tua attività a Trapani.',
-            lead: 'Se chi ti cerca online non capisce subito cosa fai e perché scegliere te, ogni visita è un cliente perso. Creo siti chiari e veloci per attività e professionisti di Trapani, Marsala, Mazara del Vallo, Alcamo, Erice, Castelvetrano e di tutta la provincia.',
-            secondary:
-                'Lavoro da remoto e, quando serve, di persona in provincia di Trapani. Parli sempre con me, dalla prima call alla messa online.',
+            eyebrow: 'Trapani e provincia',
+            title: 'Realizzo siti web e app per le attività di Trapani.',
+            lead: 'Sono Francesco Cipolla, sviluppatore freelance. Parli direttamente con me, dalla prima call alla pubblicazione.',
+            ctaBook: 'Prenota una call',
+            ctaWork: 'Guarda i lavori',
+            microcopy: '30 minuti, gratis.',
         },
         proof: {
-            eyebrow: 'Esperienza su prodotti e aziende reali',
+            eyebrow: 'Ho lavorato a progetti per',
         },
-        serviceIntro: {
-            eyebrow: 'Per chi lavoro',
-            title: 'Parto dalla tua attività, non dalla tecnologia.',
-            description:
-                'Che tu abbia un negozio a Trapani, uno studio a Marsala o un’idea da lanciare, scegliamo insieme il pezzo digitale più piccolo e concreto che porta un risultato, senza costruire più del necessario.',
-            ctaLabel: 'Parliamo della tua attività',
-            ctaHelperTitle: 'Non devi sapere cosa chiedere.',
-            ctaHelper: 'In call capiamo insieme da dove partire.',
-        },
-        audiences: [
-            {
-                title: 'Attività locali e PMI',
-                situation:
-                    'Un negozio, un artigiano, un’officina o una piccola azienda del territorio che vuole farsi trovare su Google e ricevere richieste invece di telefonate perse.',
-            },
-            {
-                title: 'Studi professionali',
-                situation:
-                    'Avvocati, commercialisti, medici e architetti: un sito sobrio e autorevole che spiega cosa fai, come lavori e come fissare una consulenza.',
-            },
-            {
-                title: 'Ristorazione, ospitalità e commercio',
-                situation:
-                    'Ristoranti, B&B, cantine, strutture ricettive e negozi: menu, camere e prodotti presentati bene, con contatti a portata di pollice, anche per i turisti stranieri.',
-            },
-            {
-                title: 'Startup e prodotti digitali',
-                situation:
-                    'Un’idea che deve diventare un MVP, una web app o un portale clienti: costruiamo la prima versione che gli utenti usano davvero.',
-            },
-        ],
-        capabilities: {
-            eyebrow: 'Cosa costruisco',
-            title: 'Dal sito vetrina all’applicazione su misura.',
-            description:
-                'La soluzione tecnica la scegliamo sul tuo problema. Questi sono i mattoni con cui la costruisco.',
+        services: {
+            title: 'Cosa faccio',
             items: [
                 {
-                    key: 'websites',
-                    name: 'Siti web e landing page',
-                    description:
-                        'Pagine veloci, chiare e pensate per le ricerche locali, con un obiettivo preciso: farti chiamare o scrivere.',
+                    name: 'Siti web',
+                    description: 'Per negozi, studi, ristoranti e B&B. Anche in inglese.',
                 },
                 {
-                    key: 'webApps',
-                    name: 'Web app e portali',
-                    description:
-                        'Aree riservate, prenotazioni, gestionali leggeri e portali clienti su misura, pronti a crescere.',
+                    name: 'Siti da rifare',
+                    description: 'Se il tuo è vecchio o lento, lo sistemo o lo rifaccio.',
                 },
                 {
-                    key: 'mobile',
+                    name: 'Web app',
+                    description: 'Prenotazioni, pagamenti online, aree clienti, gestionali.',
+                },
+                {
                     name: 'App mobile',
-                    description: 'Un’unica app per iOS e Android: un solo sviluppo, meno costi.',
+                    description: 'Per iPhone e Android.',
                 },
                 {
-                    key: 'ai',
                     name: 'Automazioni',
-                    description:
-                        'Richieste, preventivi e dati che si gestiscono da soli, dove l’automazione fa davvero risparmiare tempo.',
+                    description: 'Per i dati e le richieste che oggi copi a mano.',
                 },
             ],
         },
         cases: {
-            eyebrow: 'Lavori realizzati',
-            title: 'Progetti veri, andati in produzione.',
-            description:
-                'Una selezione dei progetti che ho consegnato. Ognuno parte da un bisogno diverso: acquisire contatti, raccontare un brand, pubblicare contenuti o rendere chiara un’offerta.',
-        },
-        process: {
-            eyebrow: 'Come lavoriamo',
-            title: 'Un percorso semplice, dalla call alla messa online.',
-            steps: [
+            title: 'Alcuni lavori',
+            /** Which projects the landing shows, in this order (`slug` from `projects`). */
+            items: [
                 {
-                    title: 'Call gratuita',
-                    description:
-                        'Parliamo della tua attività, dei clienti che vuoi raggiungere e del problema vero da risolvere.',
+                    slug: 'reclamigaseluce',
+                    summary:
+                        'Piattaforma per inviare reclami ai fornitori di luce e gas, con pagamento online e area personale.',
                 },
                 {
-                    title: 'Proposta su misura',
-                    description:
-                        'Definiamo priorità, contenuti e primo rilascio utile. Ricevi un preventivo chiaro, costruito sul tuo caso.',
+                    slug: 'datahause',
+                    summary: 'Sito aziendale per una società di analisi dati.',
                 },
                 {
-                    title: 'Sviluppo con anteprime',
-                    description:
-                        'Progetto e sviluppo con anteprime online frequenti, così vedi il sito crescere e puoi correggere la rotta.',
+                    slug: 'hub-lombardini22',
+                    summary:
+                        'Sito dell’hub di innovazione di Lombardini22. Il team pubblica i contenuti da solo.',
                 },
                 {
-                    title: 'Online e assistenza',
-                    description:
-                        'Pubblichiamo, misuriamo le azioni importanti e decidiamo insieme cosa migliorare dopo.',
+                    slug: 'che-designer-sei',
+                    summary:
+                        'Quiz online per promuovere i corsi di design di Talent Garden. Consegnato in meno di 3 settimane.',
                 },
             ],
         },
         profile: {
-            eyebrow: 'Chi sono',
-            title: 'Un solo referente, dall’idea alla messa online.',
+            title: 'Chi sono',
             description:
-                'Sono Francesco Cipolla, sviluppatore web freelance. Da oltre 8 anni costruisco prodotti web che vanno in produzione, dalle piattaforme di streaming ai siti aziendali. Oggi metto la stessa cura al servizio di attività e professionisti di Trapani e provincia: niente intermediari, niente gergo tecnico, solo cose che funzionano.',
+                'Sviluppo per il web da più di 8 anni. Ho lavorato alle piattaforme di streaming FIFA+ e CHILI e ho consegnato oltre 20 progetti.',
             imageAlt: 'Francesco Cipolla, sviluppatore web freelance',
-            imageCaption: 'Francesco Cipolla / sviluppatore web freelance',
-            stats: [
-                { value: '8+', label: 'anni su prodotti web in produzione' },
-                { value: '20+', label: 'progetti web consegnati' },
-                { value: 'IT/EN', label: 'lavoro con clienti italiani e internazionali' },
-            ],
+            imageCaption: 'Francesco Cipolla',
         },
         faq: {
-            eyebrow: 'Domande frequenti',
-            title: 'Prima di prenotare la call.',
+            title: 'Domande frequenti',
             items: [
                 {
-                    question: 'Quanto costa un sito web per un’attività a Trapani?',
-                    answer: 'Dipende da cosa ti serve davvero: una pagina semplice per farti trovare è molto diversa da un sito con prenotazioni o un’area riservata. Per questo non pubblico listini. Dopo una call gratuita di 30 minuti preparo un preventivo su misura, chiaro e senza sorprese, con le priorità e il primo risultato utile.',
+                    question: 'Quanto costa un sito web a Trapani?',
+                    answer: 'Dipende da cosa ti serve: poche pagine costano molto meno di un sito con prenotazioni. Dopo la call ti mando un preventivo.',
                 },
                 {
-                    question: 'Lavori solo da remoto o anche in presenza?',
-                    answer: 'Entrambe le cose. Quasi tutto il lavoro si fa bene a distanza, con call e anteprime online. Se preferisci incontrarci, posso venire da te in provincia di Trapani: Marsala, Mazara del Vallo, Alcamo, Erice, Castelvetrano e dintorni.',
+                    question: 'Quanto tempo ci vuole?',
+                    answer: 'Qualche settimana per un sito semplice, se testi e foto sono pronti. Per una web app te lo dico dopo la call.',
                 },
                 {
-                    question: 'Quanto tempo serve per avere il sito online?',
-                    answer: 'Per un sito vetrina o una landing page di solito servono alcune settimane dal via libera, a patto che testi e foto arrivino in tempo. Portali e web app si pianificano a tappe, partendo da un primo rilascio utile. Durante la call ti dico una stima realistica per il tuo caso.',
+                    question: 'Possiamo vederci di persona?',
+                    answer: 'Sì, a Trapani, Marsala, Mazara del Vallo, Alcamo, Erice, Castelvetrano e nel resto della provincia. Altrimenti lavoriamo a distanza.',
                 },
                 {
-                    question: 'Chi si occupa di testi, foto e logo?',
-                    answer: 'Ti aiuto a strutturare e scrivere i contenuti che contano. Per foto professionali o un logo nuovo posso coordinarmi con chi già lavora con te, oppure indicarti professionisti del territorio se non ne hai.',
+                    question: 'Devo preparare io testi e foto?',
+                    answer: 'Con i testi ti aiuto io. Le foto servono da te o da un fotografo.',
                 },
                 {
-                    question: 'Il mio sito sarà trovabile su Google?',
-                    answer: 'Costruisco ogni sito con basi solide per i motori di ricerca: struttura chiara, velocità e contenuti pensati per le ricerche locali, come “avvocato a Trapani” o “ristorante a Erice”. Nessuno può garantire una posizione, ma ti metto nelle condizioni migliori per essere trovato.',
+                    question: 'Mi troveranno su Google?',
+                    answer: 'Preparo il sito per le ricerche locali, tipo “ristorante a Erice”. La posizione, però, non può garantirla nessuno.',
                 },
                 {
-                    question: 'E dopo la messa online, chi si occupa della manutenzione?',
-                    answer: 'Resto il tuo riferimento per aggiornamenti, correzioni e piccole modifiche. Decidiamo insieme come gestire il sito dopo il lancio, in base a quanto vuoi essere autonomo.',
-                },
-                {
-                    question: 'Lavori con studi professionali, ristoranti e strutture ricettive?',
-                    answer: 'Sì, sono tra i casi più frequenti: un sito sobrio e autorevole per uno studio, menu e contatti chiari per un locale, camere e servizi presentati bene per una struttura, in italiano e in inglese per i turisti.',
-                },
-                {
-                    question: 'Ho già un sito vecchio o lento: si può sistemare?',
-                    answer: 'Sì. Dopo una prima analisi decidiamo se conviene migliorarlo o rifarlo, senza ripartire da zero quando non serve.',
+                    question: 'E dopo la pubblicazione?',
+                    answer: 'Per modifiche e problemi scrivi a me. Se preferisci aggiornare il sito da solo, lo imposto per questo.',
                 },
             ],
         },
         booking: {
-            eyebrow: 'Prossimo passo',
-            title: 'Parliamone: porta la tua attività, esci con una direzione.',
+            title: 'Parliamone',
             description:
-                'Una call gratuita di 30 minuti, senza impegno. Se ha senso lavorare insieme, dopo la call preparo un preventivo su misura.',
-            callDuration: '30 minuti',
-            callIntro:
-                'Una chiacchierata, non una presentazione di vendita. Se non sono la persona giusta, te lo dico subito.',
-            formLinkLabel: 'Preferisci scrivere? Vai al modulo ↓',
+                'Una call gratuita di 30 minuti. Mi racconti cosa ti serve e ti dico se posso aiutarti.',
+            formLinkLabel: 'Preferisci scrivere?',
         },
         form: {
-            eyebrow: 'Preferisci scrivere?',
-            title: 'Raccontami la tua attività.',
-            intro: 'Bastano due righe su cosa fai e su cosa vorresti dal tuo sito. Rispondo entro 24 ore, sempre io.',
-            emailLead: 'Oppure scrivimi direttamente a',
+            title: 'Oppure scrivimi',
+            intro: 'Bastano due righe. Rispondo entro 24 ore.',
+            emailLead: 'La mia email è',
             success: {
                 title: 'Messaggio ricevuto.',
-                body: 'Ti rispondo entro 24 ore. Se hai fretta, puoi prenotare subito una call dal calendario in questa pagina.',
+                body: 'Ti rispondo entro 24 ore.',
             },
             consent: {
-                text: 'Inviando il modulo i tuoi dati saranno usati solo per rispondere alla tua richiesta.',
-                linkLabel: 'Leggi l’informativa privacy',
+                text: 'Uso i tuoi dati solo per risponderti.',
+                linkLabel: 'Informativa privacy',
             },
         },
         privacy: {
@@ -1209,9 +1146,9 @@ const en: SiteContent = {
                 'Digital consulting, business websites, web applications, and automation for turning visits, workflows, and ideas into measurable outcomes.',
         },
         landing: {
-            title: 'Freelance web developer in Trapani - Websites for businesses and professionals',
+            title: 'Websites in Trapani - Francesco Cipolla, freelance developer',
             description:
-                'Websites, landing pages, and applications for local businesses, professional practices, restaurants, hospitality venues, and startups in Trapani and its province. Free first call, remote or on site.',
+                'I build websites, web apps, and mobile apps for shops, practices, restaurants, and B&Bs in Trapani and its province. Free first call.',
         },
         landingPrivacy: {
             title: 'Privacy notice - Web developer in Trapani',
@@ -1517,183 +1454,119 @@ const en: SiteContent = {
             ],
         },
         hero: {
-            eyebrow: 'Freelance web developer · Trapani and province',
-            title: 'A website that brings clients to your business in Trapani.',
-            lead: 'If people find you online but do not quickly see what you do and why they should choose you, every visit is a lost client. I build clear, fast websites for businesses and professionals in Trapani, Marsala, Mazara del Vallo, Alcamo, Erice, Castelvetrano, and across the whole province.',
-            secondary:
-                'I work remotely and, when it helps, in person across the province of Trapani. You always deal with me, from the first call to launch.',
+            eyebrow: 'Trapani and province',
+            title: 'I build websites and apps for businesses in Trapani.',
+            lead: 'I’m Francesco Cipolla, a freelance developer. You deal with me directly, from the first call to launch.',
+            ctaBook: 'Book a call',
+            ctaWork: 'See my work',
+            microcopy: '30 minutes, free.',
         },
         proof: {
-            eyebrow: 'Experience on real products and clients',
+            eyebrow: 'I’ve worked on projects for',
         },
-        serviceIntro: {
-            eyebrow: 'Who I work with',
-            title: 'I start from your business, not from the technology.',
-            description:
-                'Whether you run a shop in Trapani, a practice in Marsala, or have an idea to launch, we pick together the smallest, most concrete digital piece that delivers a result, without building more than needed.',
-            ctaLabel: 'Let’s talk about your business',
-            ctaHelperTitle: 'You don’t need to know what to ask for.',
-            ctaHelper: 'On the call we work out where to start together.',
-        },
-        audiences: [
-            {
-                title: 'Local businesses and SMEs',
-                situation:
-                    'A shop, a craftsperson, a workshop, or a small company that wants to be found on Google and get enquiries instead of missed phone calls.',
-            },
-            {
-                title: 'Professional practices',
-                situation:
-                    'Lawyers, accountants, doctors, and architects: a sober, credible website that explains what you do, how you work, and how to book a consultation.',
-            },
-            {
-                title: 'Restaurants, hospitality and retail',
-                situation:
-                    'Restaurants, B&Bs, wineries, hotels, and shops: menus, rooms, and products presented well, with contacts a thumb away, including for foreign visitors.',
-            },
-            {
-                title: 'Startups and digital products',
-                situation:
-                    'An idea that needs to become an MVP, a web app, or a customer portal: we build the first version people actually use.',
-            },
-        ],
-        capabilities: {
-            eyebrow: 'What I build',
-            title: 'From a showcase site to a custom application.',
-            description:
-                'We choose the technical solution around your problem. These are the building blocks I work with.',
+        services: {
+            title: 'What I do',
             items: [
                 {
-                    key: 'websites',
-                    name: 'Websites & landing pages',
+                    name: 'Websites',
                     description:
-                        'Fast, clear pages built for local search, with one goal: getting people to call or write.',
+                        'For shops, practices, restaurants, and B&Bs. In Italian and English.',
                 },
                 {
-                    key: 'webApps',
-                    name: 'Web apps & portals',
-                    description:
-                        'Private areas, bookings, lightweight back offices, and customer portals built to grow with you.',
+                    name: 'Website rebuilds',
+                    description: 'If yours is old or slow, I fix it or rebuild it.',
                 },
                 {
-                    key: 'mobile',
+                    name: 'Web apps',
+                    description: 'Bookings, online payments, customer areas, back offices.',
+                },
+                {
                     name: 'Mobile apps',
-                    description: 'One app for iOS and Android: one codebase, lower cost.',
+                    description: 'For iPhone and Android.',
                 },
                 {
-                    key: 'ai',
                     name: 'Automation',
-                    description:
-                        'Requests, quotes, and data that handle themselves, where automation genuinely saves time.',
+                    description: 'For the data and requests you copy by hand today.',
                 },
             ],
         },
         cases: {
-            eyebrow: 'Past work',
-            title: 'Real projects that went into production.',
-            description:
-                'A selection of projects I delivered. Each starts from a different need: capturing leads, presenting a brand, publishing content, or making an offer clear.',
-        },
-        process: {
-            eyebrow: 'How we work',
-            title: 'A simple path from the call to launch.',
-            steps: [
+            title: 'Some of my work',
+            items: [
                 {
-                    title: 'Free call',
-                    description:
-                        'We talk about your business, the clients you want to reach, and the real problem to solve.',
+                    slug: 'reclamigaseluce',
+                    summary:
+                        'A platform for filing complaints with energy suppliers, with online payment and a personal account.',
                 },
                 {
-                    title: 'Tailored proposal',
-                    description:
-                        'We define priorities, content, and the first useful release. You get a clear quote built around your case.',
+                    slug: 'datahause',
+                    summary: 'Company website for a data analytics firm.',
                 },
                 {
-                    title: 'Build with previews',
-                    description:
-                        'I design and develop with frequent online previews, so you see the site take shape and can steer it.',
+                    slug: 'hub-lombardini22',
+                    summary:
+                        'Website for Lombardini22’s innovation hub. Their team publishes the content themselves.',
                 },
                 {
-                    title: 'Launch and support',
-                    description:
-                        'We go live, measure the actions that matter, and decide together what to improve next.',
+                    slug: 'che-designer-sei',
+                    summary:
+                        'An online quiz promoting Talent Garden’s design courses. Delivered in under 3 weeks.',
                 },
             ],
         },
         profile: {
-            eyebrow: 'About me',
-            title: 'One point of contact, from idea to launch.',
+            title: 'About me',
             description:
-                'I am Francesco Cipolla, a freelance web developer. For 8+ years I have built web products that ship, from streaming platforms to business websites. Today I bring the same care to businesses and professionals in Trapani and its province: no middlemen, no jargon, just things that work.',
+                'I’ve been building for the web for more than 8 years. I’ve worked on the FIFA+ and CHILI streaming platforms and delivered over 20 projects.',
             imageAlt: 'Francesco Cipolla, freelance web developer',
-            imageCaption: 'Francesco Cipolla / freelance web developer',
-            stats: [
-                { value: '8+', label: 'years on production web products' },
-                { value: '20+', label: 'web projects delivered' },
-                { value: 'IT/EN', label: 'work with Italian and international clients' },
-            ],
+            imageCaption: 'Francesco Cipolla',
         },
         faq: {
-            eyebrow: 'FAQ',
-            title: 'Before you book the call.',
+            title: 'Common questions',
             items: [
                 {
-                    question: 'How much does a website for a business in Trapani cost?',
-                    answer: 'It depends on what you really need: a simple page to get found is very different from a site with bookings or a private area. That is why I do not publish price lists. After a free 30-minute call I prepare a tailored quote, clear and with no surprises, with priorities and the first useful result.',
+                    question: 'How much does a website in Trapani cost?',
+                    answer: 'It depends on what you need: a few pages cost much less than a site with bookings. I send you a quote after the call.',
                 },
                 {
-                    question: 'Do you work only remotely, or also in person?',
-                    answer: 'Both. Most of the work goes very well at a distance, with calls and online previews. If you prefer to meet, I can come to you in the province of Trapani: Marsala, Mazara del Vallo, Alcamo, Erice, Castelvetrano, and nearby.',
+                    question: 'How long does it take?',
+                    answer: 'A few weeks for a simple site, if texts and photos are ready. For a web app, I’ll tell you after the call.',
                 },
                 {
-                    question: 'How long does it take to get the website online?',
-                    answer: 'A showcase site or landing page usually takes a few weeks from the go-ahead, as long as texts and photos arrive on time. Portals and web apps are planned in stages, starting from a first useful release. On the call I give you a realistic estimate for your case.',
+                    question: 'Can we meet in person?',
+                    answer: 'Yes, in Trapani, Marsala, Mazara del Vallo, Alcamo, Erice, Castelvetrano, and the rest of the province. Otherwise we work remotely.',
                 },
                 {
-                    question: 'Who takes care of texts, photos, and logo?',
-                    answer: 'I help you structure and write the content that matters. For professional photos or a new logo I can coordinate with whoever already works with you, or point you to local professionals if you have none.',
+                    question: 'Do I need to prepare texts and photos?',
+                    answer: 'I help you with the texts. Photos need to come from you or a photographer.',
                 },
                 {
-                    question: 'Will my website be findable on Google?',
-                    answer: 'I build every site on solid search foundations: clear structure, speed, and content shaped for local searches like “lawyer in Trapani” or “restaurant in Erice”. Nobody can guarantee a ranking, but I put you in the best position to be found.',
+                    question: 'Will people find me on Google?',
+                    answer: 'I set the site up for local searches, like “restaurant in Erice”. Nobody can guarantee a position, though.',
                 },
                 {
-                    question: 'Who handles maintenance after launch?',
-                    answer: 'I stay your point of contact for updates, fixes, and small changes. We decide together how to run the site after launch, depending on how independent you want to be.',
-                },
-                {
-                    question:
-                        'Do you work with professional practices, restaurants, and hospitality venues?',
-                    answer: 'Yes, they are among the most common cases: a sober, credible site for a practice, clear menus and contacts for a venue, rooms and services presented well for an accommodation, in Italian and English for visitors.',
-                },
-                {
-                    question: 'I already have an old or slow website: can it be fixed?',
-                    answer: 'Yes. After a first review we decide whether it is worth improving or rebuilding, without starting from scratch when it is not needed.',
+                    question: 'What happens after launch?',
+                    answer: 'For changes and problems, you write to me. If you’d rather update the site yourself, I set it up for that.',
                 },
             ],
         },
         booking: {
-            eyebrow: 'Next step',
-            title: 'Let’s talk: bring your business, leave with a direction.',
+            title: 'Let’s talk',
             description:
-                'A free 30-minute call, no commitment. If it makes sense to work together, I prepare a tailored quote after the call.',
-            callDuration: '30 minutes',
-            callIntro:
-                'A conversation, not a sales pitch. If I am not the right person, I will tell you straight away.',
-            formLinkLabel: 'Prefer to write? Go to the form ↓',
+                'A free 30-minute call. You tell me what you need and I tell you whether I can help.',
+            formLinkLabel: 'Prefer to write?',
         },
         form: {
-            eyebrow: 'Prefer to write?',
-            title: 'Tell me about your business.',
-            intro: 'Two lines about what you do and what you would like from your website are enough. I reply within 24 hours, and it is always me.',
-            emailLead: 'Or write to me directly at',
+            title: 'Or write to me',
+            intro: 'A couple of lines is enough. I reply within 24 hours.',
+            emailLead: 'My email is',
             success: {
                 title: 'Message received.',
-                body: 'I will reply within 24 hours. If you are in a hurry, you can book a call right away from the calendar on this page.',
+                body: 'I’ll reply within 24 hours.',
             },
             consent: {
-                text: 'By sending the form your details will be used only to reply to your request.',
-                linkLabel: 'Read the privacy notice',
+                text: 'I only use your details to reply to you.',
+                linkLabel: 'Privacy notice',
             },
         },
         privacy: {
