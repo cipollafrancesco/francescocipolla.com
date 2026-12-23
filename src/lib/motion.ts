@@ -58,13 +58,18 @@ interface RevealOptions {
  * Note it collapses the *duration* rather than dropping `whileInView`: keeping
  * the trigger is what stops variant-driven styles sticking at their unanimated
  * values (see the `dur()` note above and CLAUDE.md).
+ *
+ * `initial` must not depend on `reduced` either. The server can't know the
+ * preference, so it always bakes `opacity:0` into the HTML, and hydration does
+ * not patch a mismatched `style`: with `initial: false` the element stayed
+ * invisible for good. Same start everywhere, then a zero-length transition.
  */
 export function revealProps(
     reduced: boolean | null,
     { delay = 0, y = 28, margin, duration = 0.5 }: RevealOptions = {}
 ) {
     return {
-        initial: reduced ? false : { opacity: 0, y },
+        initial: { opacity: 0, y },
         whileInView: { opacity: 1, y: 0 },
         viewport: { once: true, ...(margin ? { margin } : {}) },
         transition: {
