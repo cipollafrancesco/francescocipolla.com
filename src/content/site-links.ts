@@ -13,5 +13,5 @@ export const siteLinks = {
     github: 'https://github.com/cipollafrancesco',
     /** International format, digits only (e.g. `393331234567`). While empty, the
      *  landing's WhatsApp option is not rendered. */
-    whatsapp: '' as string,
+    whatsapp: '393272079936' as string,
 } as const
