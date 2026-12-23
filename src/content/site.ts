@@ -738,12 +738,12 @@ const it = {
         seo: {
             name: 'Francesco Cipolla, sviluppatore web freelance a Trapani',
             description:
-                'Siti web, landing page, web app e automazioni per attività locali, studi professionali, strutture ricettive e startup di Trapani e provincia. Da remoto o in presenza.',
+                'Siti web, web app, app mobile, integrazione AI e automazioni per attività locali, studi professionali, strutture ricettive e startup di Trapani e provincia. Da remoto o in presenza.',
             serviceTypes: [
                 'Realizzazione siti web',
                 'Sviluppo web app',
-                'Landing page',
-                'Automazioni',
+                'Sviluppo app mobile',
+                'Integrazione AI e automazioni',
                 'Consulenza digitale',
             ],
         },
@@ -778,8 +778,9 @@ const it = {
                     description: 'Per iPhone e Android.',
                 },
                 {
-                    name: 'Automazioni',
-                    description: 'Per i dati e le richieste che oggi copi a mano.',
+                    name: 'AI e automazioni',
+                    description:
+                        'Integro l’AI nei processi aziendali, per esempio per smistare le richieste o compilare documenti.',
                 },
             ],
         },
@@ -824,11 +825,11 @@ const it = {
                 },
                 {
                     question: 'Quanto tempo ci vuole?',
-                    answer: 'Qualche settimana per un sito semplice, se testi e foto sono pronti. Per una web app te lo dico dopo la call.',
+                    answer: 'Dipende da cosa c’è da fare. Ne parliamo in call e trovi i tempi scritti nel preventivo.',
                 },
                 {
                     question: 'Possiamo vederci di persona?',
-                    answer: 'Sì, a Trapani, Marsala, Mazara del Vallo, Alcamo, Erice, Castelvetrano e nel resto della provincia. Altrimenti lavoriamo a distanza.',
+                    answer: 'Sì, quando serve. Partiamo da una call per capire il problema, poi ci organizziamo. Mi sposto a Trapani, Marsala, Mazara del Vallo, Alcamo, Erice, Castelvetrano e nel resto della provincia.',
                 },
                 {
                     question: 'Devo preparare io testi e foto?',
@@ -840,7 +841,7 @@ const it = {
                 },
                 {
                     question: 'E dopo la pubblicazione?',
-                    answer: 'Per modifiche e problemi scrivi a me. Se preferisci aggiornare il sito da solo, lo imposto per questo.',
+                    answer: 'Posso seguire io modifiche e problemi. Se preferisci essere autonomo, preparo il sito in modo che testi e foto li aggiorni tu.',
                 },
             ],
         },
@@ -1444,12 +1445,12 @@ const en: SiteContent = {
         seo: {
             name: 'Francesco Cipolla, freelance web developer in Trapani',
             description:
-                'Websites, landing pages, web apps, and automation for local businesses, professional practices, hospitality venues, and startups in Trapani and its province. Remote or on site.',
+                'Websites, web apps, mobile apps, AI integration, and automation for local businesses, professional practices, hospitality venues, and startups in Trapani and its province. Remote or on site.',
             serviceTypes: [
                 'Website development',
                 'Web application development',
-                'Landing pages',
-                'Automation',
+                'Mobile app development',
+                'AI integration and automation',
                 'Digital consulting',
             ],
         },
@@ -1485,8 +1486,9 @@ const en: SiteContent = {
                     description: 'For iPhone and Android.',
                 },
                 {
-                    name: 'Automation',
-                    description: 'For the data and requests you copy by hand today.',
+                    name: 'AI and automation',
+                    description:
+                        'I bring AI into your company’s processes, for example to sort requests or fill in documents.',
                 },
             ],
         },
@@ -1530,11 +1532,11 @@ const en: SiteContent = {
                 },
                 {
                     question: 'How long does it take?',
-                    answer: 'A few weeks for a simple site, if texts and photos are ready. For a web app, I’ll tell you after the call.',
+                    answer: 'It depends on what needs doing. We discuss it on the call, and the quote includes the timing.',
                 },
                 {
                     question: 'Can we meet in person?',
-                    answer: 'Yes, in Trapani, Marsala, Mazara del Vallo, Alcamo, Erice, Castelvetrano, and the rest of the province. Otherwise we work remotely.',
+                    answer: 'Yes, when it’s needed. We start with a call to understand the problem, then we arrange it. I travel to Trapani, Marsala, Mazara del Vallo, Alcamo, Erice, Castelvetrano, and the rest of the province.',
                 },
                 {
                     question: 'Do I need to prepare texts and photos?',
@@ -1546,7 +1548,7 @@ const en: SiteContent = {
                 },
                 {
                     question: 'What happens after launch?',
-                    answer: 'For changes and problems, you write to me. If you’d rather update the site yourself, I set it up for that.',
+                    answer: 'I can handle changes and problems for you. If you’d rather be independent, I set the site up so you can update texts and photos yourself.',
                 },
             ],
         },
