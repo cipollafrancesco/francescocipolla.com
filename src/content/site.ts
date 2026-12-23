@@ -437,6 +437,16 @@ const it = {
             description:
                 'Consulenza digitale, siti web per aziende, applicazioni web e automazioni per trasformare visite, processi e idee in risultati concreti.',
         },
+        landing: {
+            title: 'Siti web e app a Trapani e provincia - Francesco Cipolla',
+            description:
+                'Progetto e sviluppo siti web, app e soluzioni AI per imprese e professionisti di Trapani e provincia.',
+        },
+        landingPrivacy: {
+            title: 'Informativa privacy - Francesco Cipolla',
+            description:
+                'Come tratto i dati personali raccolti tramite il modulo di contatto, le prenotazioni e gli strumenti di analisi della pagina dedicata a Trapani e provincia.',
+        },
         about: {
             title: 'Chi sono - Francesco Cipolla',
             description:
@@ -716,6 +726,241 @@ const it = {
             formLinkLabel: 'Preferisci scrivere? Vai al form →',
         },
     },
+    landing: {
+        nav: {
+            cta: 'Contattami',
+        },
+        footer: {
+            rights: 'Tutti i diritti riservati.',
+            privacy: 'Informativa privacy',
+        },
+        seo: {
+            name: 'Francesco Cipolla, sviluppatore web freelance a Trapani e provincia',
+            description:
+                'Siti web, web app, app mobile, integrazione AI e automazioni per attività locali, studi professionali, strutture ricettive e startup di Trapani e provincia. Da remoto o in presenza.',
+            serviceTypes: [
+                'Realizzazione siti web',
+                'Sviluppo web app',
+                'Sviluppo app mobile',
+                'Integrazione AI e automazioni',
+                'Consulenza digitale',
+            ],
+        },
+        hero: {
+            eyebrow: 'Trapani e provincia',
+            title: 'Progetto e sviluppo siti web, app e soluzioni AI per le aziende.',
+            lead: 'Affianco imprese e professionisti lungo tutto il percorso: analisi, progettazione, sviluppo e assistenza dopo il lancio.',
+            ctaContact: 'Contattami',
+            ctaWork: 'Guarda i lavori',
+        },
+        proof: {
+            eyebrow: 'Ho lavorato a progetti per',
+        },
+        services: {
+            title: 'Cosa faccio',
+            items: [
+                {
+                    name: 'Siti web nuovi',
+                    description:
+                        'Progetto il sito da zero: struttura, grafica, testi e, se serve, versione in altre lingue.',
+                },
+                {
+                    name: 'Restyling di siti esistenti',
+                    description:
+                        'Parto dal sito che hai già: ne rinnovo la grafica, lo rendo più veloce e aggiorno i contenuti.',
+                },
+                {
+                    name: 'Web app',
+                    description: 'Prenotazioni, pagamenti online, aree clienti, gestionali.',
+                },
+                {
+                    name: 'App mobile',
+                    description: 'Per iPhone e Android.',
+                },
+                {
+                    name: 'AI e automazioni',
+                    description:
+                        'Integro l’AI nei processi aziendali, per esempio per smistare le richieste o compilare documenti.',
+                },
+            ],
+        },
+        cases: {
+            title: 'Alcuni lavori',
+            /** Which projects the landing shows, in this order (`slug` from `projects`). */
+            items: [
+                {
+                    slug: 'reclamigaseluce',
+                    summary:
+                        'Piattaforma per inviare reclami ai fornitori di luce e gas, con pagamento online e area personale.',
+                },
+                {
+                    slug: 'datahause',
+                    summary: 'Sito aziendale per una società di analisi dati.',
+                },
+                {
+                    slug: 'hub-lombardini22',
+                    summary:
+                        'Sito dell’hub di innovazione di Lombardini22. Il team pubblica i contenuti da solo.',
+                },
+                {
+                    slug: 'che-designer-sei',
+                    summary:
+                        'Quiz online per promuovere i corsi di design di Talent Garden. Consegnato in meno di 3 settimane.',
+                },
+            ],
+        },
+        profile: {
+            title: 'Chi sono',
+            description:
+                'Sono Francesco Cipolla, ingegnere informatico e sviluppatore freelance. Lavoro sul web da più di 8 anni: ho lavorato alle piattaforme di streaming FIFA+ e CHILI e ho consegnato oltre 20 progetti.',
+            imageAlt: 'Francesco Cipolla, sviluppatore web freelance',
+            imageCaption: 'Francesco Cipolla',
+        },
+        faq: {
+            title: 'Domande frequenti',
+            items: [
+                {
+                    question: 'Quanto costa un sito web?',
+                    answer: 'Dipende da cosa ti serve: poche pagine costano molto meno di un sito con prenotazioni. Dopo la call ti mando un preventivo.',
+                },
+                {
+                    question: 'Quanto tempo ci vuole?',
+                    answer: 'Dipende dal progetto. Ne parliamo volentieri in call, così capisco bene cosa ti serve.',
+                },
+                {
+                    question: 'Possiamo vederci di persona?',
+                    answer: 'Sì, quando serve. Partiamo da una call per capire il problema, poi ci organizziamo.',
+                },
+                {
+                    question: 'Devo preparare io testi e foto?',
+                    answer: 'Con i testi ti aiuto io. Le foto servono da te o da un fotografo.',
+                },
+                {
+                    question: 'Mi troveranno su Google?',
+                    answer: 'Preparo il sito per le ricerche locali, tipo “ristorante a Erice”. La posizione, però, non può garantirla nessuno.',
+                },
+                {
+                    question: 'E dopo la pubblicazione?',
+                    answer: 'Posso seguire io modifiche e problemi. Se preferisci essere autonomo, preparo il sito in modo che testi e foto li aggiorni tu.',
+                },
+            ],
+        },
+        contact: {
+            title: 'Contattami',
+            description: 'Scegli come preferisci. Rispondo entro 24 ore.',
+            options: {
+                call: {
+                    label: 'Prenota una call',
+                    detail: 'Un primo incontro online di 30 minuti, gratuito e senza impegno.',
+                },
+                form: {
+                    label: 'Compila il modulo',
+                    detail: 'Descrivi il progetto in poche righe.',
+                },
+                email: { label: 'Scrivi una mail' },
+                whatsapp: {
+                    label: 'Scrivi su WhatsApp',
+                    detail: 'Si apre la chat.',
+                    message: 'Buongiorno Francesco, vorrei parlarti di un progetto.',
+                },
+            },
+        },
+        form: {
+            success: {
+                title: 'Messaggio ricevuto.',
+                body: 'Ti rispondo entro 24 ore.',
+            },
+            consent: {
+                text: 'Uso i tuoi dati solo per risponderti.',
+                linkLabel: 'Informativa privacy',
+            },
+        },
+        privacy: {
+            eyebrow: 'Informativa',
+            title: 'Informativa sulla privacy',
+            updated: 'Ultimo aggiornamento: 23 dicembre 2026',
+            intro: 'Questa pagina spiega quali dati personali raccolgo quando usi la pagina dedicata ai servizi web per Trapani e provincia, perché li uso e quali sono i tuoi diritti, ai sensi del Regolamento UE 2016/679 (GDPR).',
+            backLabel: 'Torna alla pagina',
+            contactLead: 'Per qualsiasi richiesta scrivi a',
+            sections: [
+                {
+                    title: 'Titolare del trattamento',
+                    paragraphs: [
+                        'Il titolare del trattamento è Francesco Cipolla, sviluppatore web freelance.',
+                    ],
+                    contact: true,
+                },
+                {
+                    title: 'Quali dati raccolgo',
+                    paragraphs: [
+                        'Raccolgo solo i dati che mi lasci tu o che servono al funzionamento della pagina:',
+                    ],
+                    items: [
+                        'Modulo di contatto: nome, indirizzo email, nome dell’azienda (facoltativo), tipo di esigenza e testo del messaggio. Il messaggio mi arriva via email tramite il servizio Resend.',
+                        'Prenotazione della call: nome, email e le informazioni che inserisci nel calendario di Cal.com, che si carica nella pagina solo se scegli di prenotare.',
+                        'Email e WhatsApp: se scegli di scrivermi così, ricevo il tuo indirizzo o numero e quello che mi scrivi.',
+                        'Dati di navigazione e statistiche: pagine visitate e azioni compiute (ad esempio il clic su “Contattami”), rilevati con Google Analytics e Vercel Analytics solo se accetti i cookie di analisi.',
+                    ],
+                },
+                {
+                    title: 'Perché li uso e su quale base',
+                    items: [
+                        'Rispondere ai messaggi del modulo e gestire la prenotazione della call: sono attività richieste da te prima di un eventuale incarico (art. 6.1.b GDPR).',
+                        'Statistiche sull’uso della pagina, per capire cosa funziona e migliorarla: solo con il tuo consenso (art. 6.1.a GDPR), che puoi negare o revocare in ogni momento.',
+                        'Sicurezza e prevenzione degli abusi, ad esempio limitando l’invio ripetuto del modulo: legittimo interesse (art. 6.1.f GDPR).',
+                    ],
+                },
+                {
+                    title: 'Con chi condivido i dati',
+                    paragraphs: [
+                        'Non vendo i tuoi dati. Per far funzionare la pagina mi appoggio a fornitori di servizi, che trattano i dati per le finalità indicate sopra:',
+                    ],
+                    items: [
+                        'Vercel, per l’hosting della pagina (e per Vercel Analytics, solo con consenso).',
+                        'Resend, per l’invio via email dei messaggi del modulo.',
+                        'Cal.com, per le prenotazioni.',
+                        'WhatsApp (Meta), solo se scegli di scrivermi lì.',
+                        'Google, per Google Analytics, solo con consenso.',
+                    ],
+                },
+                {
+                    title: 'Trasferimenti fuori dall’Unione europea',
+                    paragraphs: [
+                        'Alcuni di questi fornitori possono trattare dati anche fuori dallo Spazio economico europeo. In questi casi il trasferimento avviene con le garanzie previste dal GDPR, ad esempio le clausole contrattuali standard o una decisione di adeguatezza della Commissione europea.',
+                    ],
+                },
+                {
+                    title: 'Per quanto tempo conservo i dati',
+                    items: [
+                        'Messaggi del modulo e scambi via email: fino a 12 mesi dall’ultimo contatto, salvo che si trasformino in un rapporto di lavoro o che la legge richieda di conservarli più a lungo.',
+                        'Prenotazioni: per il tempo indicato da Cal.com e comunque solo per gestire l’appuntamento e il successivo contatto.',
+                        'Preferenza sui cookie: 180 giorni.',
+                        'Dati di Google Analytics e Vercel Analytics: secondo le impostazioni di conservazione dei rispettivi servizi.',
+                    ],
+                },
+                {
+                    title: 'Cookie e consenso',
+                    paragraphs: [
+                        'Uso un cookie tecnico, chiamato analytics_consent, per ricordare la tua scelta. Google Analytics e Vercel Analytics si attivano solo se accetti. Puoi cambiare idea in qualsiasi momento da “Impostazioni privacy” in fondo alla pagina.',
+                        'Il calendario di prenotazione è un servizio di Cal.com incorporato nella pagina: si carica solo quando apri “Prenota una call” e, da quel momento, Cal.com può ricevere il tuo indirizzo IP e informazioni sul browser e usare propri cookie tecnici.',
+                    ],
+                },
+                {
+                    title: 'I tuoi diritti',
+                    paragraphs: [
+                        'Puoi chiedere l’accesso ai tuoi dati, la rettifica, la cancellazione, la limitazione del trattamento, la portabilità e opporti al trattamento. Puoi revocare il consenso in qualsiasi momento, senza che questo pregiudichi i trattamenti già effettuati. Hai inoltre il diritto di presentare reclamo al Garante per la protezione dei dati personali.',
+                    ],
+                    contact: true,
+                },
+                {
+                    title: 'Conferimento dei dati e aggiornamenti',
+                    paragraphs: [
+                        'Compilare il modulo è facoltativo, ma senza nome ed email non posso risponderti. Non prendo decisioni basate su trattamenti automatizzati e non faccio profilazione. Se i trattamenti cambiano, aggiorno questa pagina e la data in alto.',
+                    ],
+                },
+            ],
+        },
+    },
     projectsPage: {
         eyebrow: 'Portfolio selezionato',
         intro: 'Una selezione di progetti pubblici: siti, piattaforme, MVP e sistemi digitali costruiti con attenzione a prodotto, interfaccia e sviluppo.',
@@ -813,7 +1058,22 @@ const it = {
  */
 type DerivedContent = typeof it
 
-export type SiteContent = Omit<DerivedContent, 'metadata' | 'books' | 'home'> & {
+/** One block of the landing's privacy notice. `it` leaves out the fields a
+ *  section doesn't use, which inference would otherwise pin to `never[]`/`true`. */
+type PrivacySection = {
+    title: string
+    paragraphs?: string[]
+    items?: string[]
+    /** Appends the "write to {email}" line after the section's own text. */
+    contact?: boolean
+}
+
+export type SiteContent = Omit<DerivedContent, 'metadata' | 'books' | 'home' | 'landing'> & {
+    landing: Omit<DerivedContent['landing'], 'privacy'> & {
+        privacy: Omit<DerivedContent['landing']['privacy'], 'sections'> & {
+            sections: PrivacySection[]
+        }
+    }
     /** Inference would collapse these to their literal shape and lose `Metadata`. */
     metadata: Record<keyof DerivedContent['metadata'], Metadata>
     books: Omit<DerivedContent['books'], 'categories'> & {
@@ -898,6 +1158,16 @@ const en: SiteContent = {
             title: 'Websites and digitalization for businesses - Francesco Cipolla',
             description:
                 'Digital consulting, business websites, web applications, and automation for turning visits, workflows, and ideas into measurable outcomes.',
+        },
+        landing: {
+            title: 'Websites and apps in Trapani and its province - Francesco Cipolla',
+            description:
+                'I design and build websites, apps, and AI solutions for companies and professionals in Trapani and its province.',
+        },
+        landingPrivacy: {
+            title: 'Privacy notice - Francesco Cipolla',
+            description:
+                'How I handle personal data collected through the contact form, bookings, and analytics tools on the page dedicated to Trapani and its province.',
         },
         about: {
             title: 'About - Francesco Cipolla',
@@ -1174,6 +1444,237 @@ const en: SiteContent = {
             callIntro:
                 'Every project starts with a conversation. Tell me where you are stuck: in 30 minutes we work out if and how I can help.',
             formLinkLabel: 'Prefer to write? Go to the form →',
+        },
+    },
+    landing: {
+        nav: {
+            cta: 'Get in touch',
+        },
+        footer: {
+            rights: 'All rights reserved.',
+            privacy: 'Privacy notice',
+        },
+        seo: {
+            name: 'Francesco Cipolla, freelance web developer in Trapani and its province',
+            description:
+                'Websites, web apps, mobile apps, AI integration, and automation for local businesses, professional practices, hospitality venues, and startups in Trapani and its province. Remote or on site.',
+            serviceTypes: [
+                'Website development',
+                'Web application development',
+                'Mobile app development',
+                'AI integration and automation',
+                'Digital consulting',
+            ],
+        },
+        hero: {
+            eyebrow: 'Trapani and its province',
+            title: 'I design and build websites, apps, and AI solutions for businesses.',
+            lead: 'I support companies and professionals through the whole process: analysis, design, development, and support after launch.',
+            ctaContact: 'Get in touch',
+            ctaWork: 'See my work',
+        },
+        proof: {
+            eyebrow: 'I’ve worked on projects for',
+        },
+        services: {
+            title: 'What I do',
+            items: [
+                {
+                    name: 'Websites',
+                    description:
+                        'For shops, practices, restaurants, and B&Bs. In Italian and English.',
+                },
+                {
+                    name: 'Website rebuilds',
+                    description: 'If yours is old or slow, I fix it or rebuild it.',
+                },
+                {
+                    name: 'Web apps',
+                    description: 'Bookings, online payments, customer areas, back offices.',
+                },
+                {
+                    name: 'Mobile apps',
+                    description: 'For iPhone and Android.',
+                },
+                {
+                    name: 'AI and automation',
+                    description:
+                        'I bring AI into your company’s processes, for example to sort requests or fill in documents.',
+                },
+            ],
+        },
+        cases: {
+            title: 'Some of my work',
+            items: [
+                {
+                    slug: 'reclamigaseluce',
+                    summary:
+                        'A platform for filing complaints with energy suppliers, with online payment and a personal account.',
+                },
+                {
+                    slug: 'datahause',
+                    summary: 'Company website for a data analytics firm.',
+                },
+                {
+                    slug: 'hub-lombardini22',
+                    summary:
+                        'Website for Lombardini22’s innovation hub. Their team publishes the content themselves.',
+                },
+                {
+                    slug: 'che-designer-sei',
+                    summary:
+                        'An online quiz promoting Talent Garden’s design courses. Delivered in under 3 weeks.',
+                },
+            ],
+        },
+        profile: {
+            title: 'About me',
+            description:
+                'I’m Francesco Cipolla, a computer engineer and freelance developer. In more than 8 years on the web I’ve worked on the FIFA+ and CHILI streaming platforms and delivered over 20 projects.',
+            imageAlt: 'Francesco Cipolla, freelance web developer',
+            imageCaption: 'Francesco Cipolla',
+        },
+        faq: {
+            title: 'Common questions',
+            items: [
+                {
+                    question: 'How much does a website cost?',
+                    answer: 'It depends on what you need: a few pages cost much less than a site with bookings. I send you a quote after the call.',
+                },
+                {
+                    question: 'How long does it take?',
+                    answer: 'It depends on the project. I’m happy to talk it through on the call, once I understand what you need.',
+                },
+                {
+                    question: 'Can we meet in person?',
+                    answer: 'Yes, when it’s needed. We start with a call to understand the problem, then we arrange it.',
+                },
+                {
+                    question: 'Do I need to prepare texts and photos?',
+                    answer: 'I help you with the texts. Photos need to come from you or a photographer.',
+                },
+                {
+                    question: 'Will people find me on Google?',
+                    answer: 'I set the site up for local searches, like “restaurant in Erice”. Nobody can guarantee a position, though.',
+                },
+                {
+                    question: 'What happens after launch?',
+                    answer: 'I can handle changes and problems for you. If you’d rather be independent, I set the site up so you can update texts and photos yourself.',
+                },
+            ],
+        },
+        contact: {
+            title: 'Get in touch',
+            description: 'Choose what suits you. I reply within 24 hours.',
+            options: {
+                call: {
+                    label: 'Book a call',
+                    detail: 'A first 30-minute online meeting, free and with no commitment.',
+                },
+                form: {
+                    label: 'Fill in the form',
+                    detail: 'Describe the project in a few lines.',
+                },
+                email: { label: 'Send an email' },
+                whatsapp: {
+                    label: 'Message me on WhatsApp',
+                    detail: 'Opens the chat.',
+                    message: 'Hi Francesco, I’d like to talk to you about a project.',
+                },
+            },
+        },
+        form: {
+            success: {
+                title: 'Message received.',
+                body: 'I’ll reply within 24 hours.',
+            },
+            consent: {
+                text: 'I only use your details to reply to you.',
+                linkLabel: 'Privacy notice',
+            },
+        },
+        privacy: {
+            eyebrow: 'Notice',
+            title: 'Privacy notice',
+            updated: 'Last updated: 23 December 2026',
+            intro: 'This page explains which personal data I collect when you use the page dedicated to web services for Trapani and its province, why I use it, and what your rights are, under Regulation (EU) 2016/679 (GDPR).',
+            backLabel: 'Back to the page',
+            contactLead: 'For any request, write to',
+            sections: [
+                {
+                    title: 'Data controller',
+                    paragraphs: [
+                        'The data controller is Francesco Cipolla, freelance web developer.',
+                    ],
+                    contact: true,
+                },
+                {
+                    title: 'What data I collect',
+                    paragraphs: ['I only collect what you give me or what the page needs to work:'],
+                    items: [
+                        'Contact form: name, email address, company name (optional), type of need, and the text of your message. The message reaches me by email through the Resend service.',
+                        'Call booking: name, email, and the details you enter in the Cal.com calendar, which loads in the page only if you choose to book.',
+                        'Email and WhatsApp: if you choose to write to me this way, I receive your address or number and what you write.',
+                        'Browsing data and statistics: pages visited and actions taken (for example clicking “Get in touch”), collected with Google Analytics and Vercel Analytics only if you accept analytics cookies.',
+                    ],
+                },
+                {
+                    title: 'Why I use it and on what basis',
+                    items: [
+                        'Replying to form messages and managing the call booking: these are steps you ask for before any engagement (Art. 6.1.b GDPR).',
+                        'Statistics on how the page is used, to understand what works and improve it: only with your consent (Art. 6.1.a GDPR), which you can refuse or withdraw at any time.',
+                        'Security and abuse prevention, for example limiting repeated form submissions: legitimate interest (Art. 6.1.f GDPR).',
+                    ],
+                },
+                {
+                    title: 'Who I share data with',
+                    paragraphs: [
+                        'I do not sell your data. To make the page work I rely on service providers, who process data for the purposes above:',
+                    ],
+                    items: [
+                        'Vercel, for hosting the page (and for Vercel Analytics, only with consent).',
+                        'Resend, for delivering form messages by email.',
+                        'Cal.com, for bookings.',
+                        'WhatsApp (Meta), only if you choose to write to me there.',
+                        'Google, for Google Analytics, only with consent.',
+                    ],
+                },
+                {
+                    title: 'Transfers outside the European Union',
+                    paragraphs: [
+                        'Some of these providers may also process data outside the European Economic Area. In those cases the transfer relies on the safeguards provided by the GDPR, such as standard contractual clauses or a European Commission adequacy decision.',
+                    ],
+                },
+                {
+                    title: 'How long I keep data',
+                    items: [
+                        'Form messages and email exchanges: up to 12 months after the last contact, unless they turn into a working relationship or the law requires keeping them longer.',
+                        'Bookings: for the period set by Cal.com, and only to manage the appointment and follow-up.',
+                        'Cookie preference: 180 days.',
+                        'Google Analytics and Vercel Analytics data: according to the retention settings of those services.',
+                    ],
+                },
+                {
+                    title: 'Cookies and consent',
+                    paragraphs: [
+                        'I use one technical cookie, called analytics_consent, to remember your choice. Google Analytics and Vercel Analytics only run if you accept. You can change your mind at any time from “Privacy settings” at the bottom of the page.',
+                        'The booking calendar is a Cal.com service embedded in the page: it loads only when you open “Book a call”, and from then on Cal.com may receive your IP address and browser information and use its own technical cookies.',
+                    ],
+                },
+                {
+                    title: 'Your rights',
+                    paragraphs: [
+                        'You can ask for access to your data, rectification, erasure, restriction of processing, and portability, and you can object to processing. You can withdraw consent at any time, without affecting processing already carried out. You also have the right to lodge a complaint with the Italian data protection authority (Garante per la protezione dei dati personali).',
+                    ],
+                    contact: true,
+                },
+                {
+                    title: 'Providing data and updates',
+                    paragraphs: [
+                        'Filling in the form is optional, but without a name and email I cannot reply. I do not make decisions based on automated processing and I do not profile. If the processing changes, I update this page and the date above.',
+                    ],
+                },
+            ],
         },
     },
     projectsPage: {

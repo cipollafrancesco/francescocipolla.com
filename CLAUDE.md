@@ -37,6 +37,17 @@ Every user-facing route lives under `src/app/[lang]/`. Locales are `it` (default
 
 Its `matcher` excludes anything containing a dot, so static assets never cost a middleware invocation. That's why **route slugs must not contain dots** — `dpulses-2-0` is deliberately dash-only. Asset folders under `public/projects/` match the slug exactly; keep it that way rather than reintroducing a slug→folder mapping.
 
+### Layout groups: `(site)` and `(landing)`
+
+Under `[lang]/`, two route groups split the chrome without changing any URL:
+
+- `[lang]/layout.tsx` is minimal and shared: locale validation (`notFound`), `HtmlLangSync`, `ConsentBanner`, `generateStaticParams`.
+- `(site)/` holds the portfolio (home, `projects`, `books`, `contacts`, `services`, `blog`) with the full `Header`, `Footer` and skip link in `(site)/layout.tsx`.
+- `(landing)/` holds the lead-generation landing at `/{lang}/web-trapani` (+ `/privacy`), with its own minimal top bar and footer in `(landing)/layout.tsx`.
+- `template.tsx` lives inside each group (`(landing)/template.tsx` re-exports the `(site)` one) so it wraps the page but not the fixed header.
+
+**The landing must stay self-contained.** From `/{lang}/web-trapani` and `/{lang}/web-trapani/privacy` the only allowed hrefs are in-page anchors, paths under `/{lang}/web-trapani`, `mailto:`, WhatsApp (`wa.me`) and the Cal.com embed. No header/footer nav, `/projects/*`, `/contacts`, home, or social links; case-study cards there are static. The `LanguageSwitcher` is fine because it swaps only the locale segment of the current path. The landing slug is locale-neutral (`web-trapani`) and, like every slug, has no dots. Its privacy page is `noindex` and kept out of `sitemap.ts`. Its copy lives under `landing` in `site.ts`; its social card is the route handler `web-trapani/og/route.tsx` (a file-convention `opengraph-image` gets a hashed URL under `[lang]`, so naming it in metadata would 404). Re-check the hrefs after touching it (see BACKLOG L1).
+
 ### Copy and project content live in one file
 
 `src/content/site.ts` (~1.5k lines) is the single source of truth for **all** UI strings, page metadata, and project case studies, keyed by locale under `siteContent: Record<Locale, SiteContent>`. **The Italian literal `it` is the schema** — `SiteContent` is derived from it (`typeof it`, with a few fields restated where inference is too narrow or too wide), so adding a string means adding it to `it` and then to `en`, which fails to compile until you do. Don't hand-maintain a parallel type. Helpers exported from the same file: `getLocalizedProjects/getLocalizedProject/getProjectSlugs(locale)`, `localizedPath(locale, path)`, `absoluteLocalizedUrl(locale, path)`, `baseUrl`.
@@ -88,7 +99,7 @@ Gallery media is not committed — `public/projects/*/gallery/**` binaries are g
 
 ### Contact form
 
-`src/app/[lang]/contacts/actions.ts` is a server action: zod validation (`src/lib/contact-schema.ts`) → Resend. It returns **error codes** (`'required'`, `'email_invalid'`, `'message_too_short'`, `'message_too_long'`), not messages — the client maps them to localized copy in `ContactForm`'s `getFieldError`. A `website` honeypot field silently returns success. Submissions are also IP-rate-limited in-process by `src/lib/rate-limit.ts` — a per-instance deterrent, not a durable defence; see the note at the top of that file.
+`src/app/[lang]/(site)/contacts/actions.ts` is a server action: zod validation (`src/lib/contact-schema.ts`) → Resend. It returns **error codes** (`'required'`, `'email_invalid'`, `'message_too_short'`, `'message_too_long'`), not messages — the client maps them to localized copy in `ContactForm`'s `getFieldError`. A `website` honeypot field silently returns success. Submissions are also IP-rate-limited in-process by `src/lib/rate-limit.ts` — a per-instance deterrent, not a durable defence; see the note at the top of that file.
 
 ## Styling conventions
 
@@ -108,7 +119,7 @@ Note `useSectionScrollFade` flattens its `useTransform` output ranges under redu
 
 Note the asymmetry `dur()` exists to preserve: collapse the _duration_, don't disable the trigger. Dropping `whileInView` under reduced motion leaves variant-driven styles stuck at their unanimated values, which has already silently broken contrast once.
 
-Route transitions are the exception to "framer-motion throughout": `app/[lang]/template.tsx` is a Server Component and the fade-and-rise is the `.page-enter` CSS class in `globals.css`, so navigation costs no client JS.
+Route transitions are the exception to "framer-motion throughout": `app/[lang]/(site)/template.tsx` (re-exported by the landing group's own) is a Server Component and the fade-and-rise is the `.page-enter` CSS class in `globals.css`, so navigation costs no client JS.
 
 ## Browsing the site
 
