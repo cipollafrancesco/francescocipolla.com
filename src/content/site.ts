@@ -825,7 +825,7 @@ const it = {
                 },
                 {
                     question: 'Quanto tempo ci vuole?',
-                    answer: 'Dipende da cosa c’è da fare. Ne parliamo in call e trovi i tempi scritti nel preventivo.',
+                    answer: 'Dipende dal progetto. Ne parliamo volentieri in call, così capisco bene cosa ti serve.',
                 },
                 {
                     question: 'Possiamo vederci di persona?',
@@ -1532,7 +1532,7 @@ const en: SiteContent = {
                 },
                 {
                     question: 'How long does it take?',
-                    answer: 'It depends on what needs doing. We discuss it on the call, and the quote includes the timing.',
+                    answer: 'It depends on the project. I’m happy to talk it through on the call, once I understand what you need.',
                 },
                 {
                     question: 'Can we meet in person?',
