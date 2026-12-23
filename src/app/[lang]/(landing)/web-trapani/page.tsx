@@ -1,9 +1,9 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { ArrowRight } from 'lucide-react'
-import CalEmbed from '@/components/CalEmbed'
 import { CompanyLogoMarquee } from '@/components/CompanyLogoMarquee'
 import { ContactForm } from '@/components/ContactForm'
+import { ContactOptions } from '@/components/ContactOptions'
 import { HeroContourField } from '@/components/HeroContourField'
 import { InspectableProjectImage } from '@/components/InspectableProjectImage'
 import { ProfileTiltCard } from '@/components/ProfileTiltCard'
@@ -14,7 +14,7 @@ import { AccordionItem } from '@/components/ui/Accordion'
 import { ButtonLink, buttonClasses } from '@/components/ui/Button'
 import { Eyebrow } from '@/components/ui/Eyebrow'
 import { Section } from '@/components/ui/Section'
-import { absoluteLocalizedUrl, localizedPath, siteLinks } from '@/content/site'
+import { absoluteLocalizedUrl, localizedPath } from '@/content/site'
 import { getI18nContent } from '@/i18n/server'
 import { buildLandingJsonLd } from '@/lib/landing-jsonld'
 import { withLocaleMetadata } from '@/lib/metadata'
@@ -22,8 +22,8 @@ import { withLocaleMetadata } from '@/lib/metadata'
 /**
  * Lead-generation landing for Trapani and its province, derived from
  * `(site)/services/page.tsx`. It is meant to be self-contained: the only links
- * rendered here are in-page anchors, paths under `/{lang}/web-trapani` and
- * `mailto:`. Do not add links to the portfolio (`/projects/*`, `/contacts`, home,
+ * rendered here are in-page anchors, paths under `/{lang}/web-trapani`,
+ * `mailto:` and WhatsApp (`wa.me`). Do not add links to the portfolio (`/projects/*`, `/contacts`, home,
  * socials), and keep the case-study cards static. See CLAUDE.md.
  */
 interface LandingPageProps {
@@ -63,7 +63,7 @@ export default async function LandingPage({ params }: LandingPageProps) {
     const landing = content.landing
     const proofNames = content.services.proof.names
     // Same-page anchors: every one of these sections lives on this page.
-    const bookingHref = '#booking'
+    const contactHref = '#contact'
     const casesHref = '#case-studies'
     const privacyHref = localizedPath(lang, '/web-trapani/privacy')
     const jsonLd = buildLandingJsonLd(lang, landing)
@@ -75,8 +75,6 @@ export default async function LandingPage({ params }: LandingPageProps) {
     })
     const form = {
         ...content.contact.form,
-        title: landing.form.title,
-        intro: landing.form.intro,
         success: landing.form.success,
     }
 
@@ -109,12 +107,12 @@ export default async function LandingPage({ params }: LandingPageProps) {
                                 </p>
                                 <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-5">
                                     <TrackedLink
-                                        href={bookingHref}
-                                        event="booking_cta_click"
+                                        href={contactHref}
+                                        event="contact_cta_click"
                                         eventParams={{ locale: lang, location: 'landing_hero' }}
                                         className={buttonClasses({ className: 'sm:w-fit' })}
                                     >
-                                        {landing.hero.ctaBook}
+                                        {landing.hero.ctaContact}
                                         <ArrowRight className="h-4 w-4" />
                                     </TrackedLink>
                                     <ButtonLink
@@ -125,9 +123,6 @@ export default async function LandingPage({ params }: LandingPageProps) {
                                         {landing.hero.ctaWork}
                                     </ButtonLink>
                                 </div>
-                                <p className="mt-3 text-sm text-gray-500">
-                                    {landing.hero.microcopy}
-                                </p>
                             </Reveal>
                         </div>
 
@@ -228,48 +223,16 @@ export default async function LandingPage({ params }: LandingPageProps) {
                 </Section>
 
                 <Section
-                    id="booking"
-                    title={landing.booking.title}
-                    description={landing.booking.description}
-                    className="border-b border-black py-16 md:py-24"
+                    id="contact"
+                    title={landing.contact.title}
+                    description={landing.contact.description}
+                    className="py-16 md:py-24"
                 >
-                    <TrackOnView
-                        event="calendar_section_view"
-                        params={{ locale: lang, location: 'landing_booking' }}
-                    />
-                    <div className="overflow-hidden rounded-lg border border-gray-200">
-                        <CalEmbed calLink="francescocipolla/free-intro-call-30-minutes" />
-                    </div>
-                    <p className="mt-6 text-sm">
-                        <a
-                            href="#contact-form"
-                            className="font-semibold underline underline-offset-4 transition-opacity hover:opacity-60"
-                        >
-                            {landing.booking.formLinkLabel}
-                        </a>
-                    </p>
-                </Section>
-
-                <Section id="contact-form" className="py-16 md:py-24">
-                    <div className="grid gap-10 lg:grid-cols-2 lg:gap-16">
-                        <Reveal>
-                            <h2 className="text-3xl font-black tracking-tight md:text-5xl">
-                                {landing.form.title}
-                            </h2>
-                            <p className="mt-5 text-base leading-7 text-gray-600 md:text-lg">
-                                {landing.form.intro}
-                            </p>
-                            <p className="mt-2 text-base leading-7 text-gray-600 md:text-lg">
-                                {landing.form.emailLead}{' '}
-                                <a
-                                    href={`mailto:${siteLinks.email}`}
-                                    className="font-semibold text-black underline underline-offset-4 transition-opacity hover:opacity-60"
-                                >
-                                    {siteLinks.email}
-                                </a>
-                            </p>
-                        </Reveal>
-                        <Reveal delay={0.08}>
+                    <ContactOptions
+                        copy={landing.contact.options}
+                        lang={lang}
+                        calLink="francescocipolla/free-intro-call-30-minutes"
+                        form={
                             <ContactForm
                                 form={form}
                                 lang={lang}
@@ -288,8 +251,8 @@ export default async function LandingPage({ params }: LandingPageProps) {
                                     </p>
                                 }
                             />
-                        </Reveal>
-                    </div>
+                        }
+                    />
                 </Section>
             </main>
         </div>

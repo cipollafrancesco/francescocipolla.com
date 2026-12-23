@@ -18,6 +18,8 @@ export type AnalyticsEvent =
     | 'contact_form_submit'
     | 'landing_view'
     | 'lead_form_submit'
+    | 'contact_cta_click'
+    | 'contact_option_select'
 
 export function hasAnalyticsConsent() {
     if (typeof document === 'undefined') return false

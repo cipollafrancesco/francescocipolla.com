@@ -47,12 +47,12 @@ export default async function LandingLayout({
                             currentLocale={lang}
                             label={content.common.nav.switchLanguage}
                         />
-                        {/* Absolute to the landing rather than a bare `#booking`: this
-                            layout also wraps the privacy page, which has no booking
+                        {/* Absolute to the landing rather than a bare `#contact`: this
+                            layout also wraps the privacy page, which has no contact
                             section to scroll to. */}
                         <TrackedLink
-                            href={`${landingPath}#booking`}
-                            event="booking_cta_click"
+                            href={`${landingPath}#contact`}
+                            event="contact_cta_click"
                             eventParams={{ locale: lang, location: 'landing_nav' }}
                             className={buttonClasses({ className: 'min-h-10 px-4' })}
                         >
@@ -66,7 +66,7 @@ export default async function LandingLayout({
                 <div className="mx-auto flex max-w-6xl flex-col gap-4 px-5 text-sm md:flex-row md:items-center md:justify-between md:px-8">
                     <p className="text-xs text-gray-500">
                         &copy; <CurrentYear buildYear={new Date().getFullYear()} /> Francesco
-                        Cipolla. {copy.footer.rights} {copy.footer.note}
+                        Cipolla. {copy.footer.rights}
                     </p>
                     <div className="flex flex-wrap gap-x-6 gap-y-2">
                         <Link

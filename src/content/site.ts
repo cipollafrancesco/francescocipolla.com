@@ -438,12 +438,12 @@ const it = {
                 'Consulenza digitale, siti web per aziende, applicazioni web e automazioni per trasformare visite, processi e idee in risultati concreti.',
         },
         landing: {
-            title: 'Siti web a Trapani - Francesco Cipolla, sviluppatore freelance',
+            title: 'Siti web e app a Trapani e provincia - Francesco Cipolla',
             description:
-                'Realizzo siti web, web app e app mobile per negozi, studi, ristoranti e B&B di Trapani e provincia. Prima call gratuita.',
+                'Progetto e sviluppo siti web, app e soluzioni AI per imprese e professionisti di Trapani e provincia.',
         },
         landingPrivacy: {
-            title: 'Informativa privacy - Sviluppatore web a Trapani',
+            title: 'Informativa privacy - Francesco Cipolla',
             description:
                 'Come tratto i dati personali raccolti tramite il modulo di contatto, le prenotazioni e gli strumenti di analisi della pagina dedicata a Trapani e provincia.',
         },
@@ -728,15 +728,14 @@ const it = {
     },
     landing: {
         nav: {
-            cta: 'Prenota una call',
+            cta: 'Contattami',
         },
         footer: {
-            note: 'Sviluppatore web freelance per Trapani e provincia.',
             rights: 'Tutti i diritti riservati.',
             privacy: 'Informativa privacy',
         },
         seo: {
-            name: 'Francesco Cipolla, sviluppatore web freelance a Trapani',
+            name: 'Francesco Cipolla, sviluppatore web freelance a Trapani e provincia',
             description:
                 'Siti web, web app, app mobile, integrazione AI e automazioni per attività locali, studi professionali, strutture ricettive e startup di Trapani e provincia. Da remoto o in presenza.',
             serviceTypes: [
@@ -749,11 +748,10 @@ const it = {
         },
         hero: {
             eyebrow: 'Trapani e provincia',
-            title: 'Realizzo siti web e app per le attività di Trapani.',
-            lead: 'Sono Francesco Cipolla, sviluppatore freelance. Parli direttamente con me, dalla prima call alla pubblicazione.',
-            ctaBook: 'Prenota una call',
+            title: 'Progetto e sviluppo siti web, app e soluzioni AI per le aziende.',
+            lead: 'Affianco imprese e professionisti lungo tutto il percorso: analisi, progettazione, sviluppo e assistenza dopo il lancio.',
+            ctaContact: 'Contattami',
             ctaWork: 'Guarda i lavori',
-            microcopy: '30 minuti, gratis.',
         },
         proof: {
             eyebrow: 'Ho lavorato a progetti per',
@@ -762,12 +760,14 @@ const it = {
             title: 'Cosa faccio',
             items: [
                 {
-                    name: 'Siti web',
-                    description: 'Per negozi, studi, ristoranti e B&B. Anche in inglese.',
+                    name: 'Siti web nuovi',
+                    description:
+                        'Progetto il sito da zero: struttura, grafica, testi e, se serve, versione in altre lingue.',
                 },
                 {
-                    name: 'Siti da rifare',
-                    description: 'Se il tuo è vecchio o lento, lo sistemo o lo rifaccio.',
+                    name: 'Restyling di siti esistenti',
+                    description:
+                        'Parto dal sito che hai già: ne rinnovo la grafica, lo rendo più veloce e aggiorno i contenuti.',
                 },
                 {
                     name: 'Web app',
@@ -812,7 +812,7 @@ const it = {
         profile: {
             title: 'Chi sono',
             description:
-                'Sviluppo per il web da più di 8 anni. Ho lavorato alle piattaforme di streaming FIFA+ e CHILI e ho consegnato oltre 20 progetti.',
+                'Sono Francesco Cipolla, ingegnere informatico e sviluppatore freelance. Lavoro sul web da più di 8 anni: ho lavorato alle piattaforme di streaming FIFA+ e CHILI e ho consegnato oltre 20 progetti.',
             imageAlt: 'Francesco Cipolla, sviluppatore web freelance',
             imageCaption: 'Francesco Cipolla',
         },
@@ -820,7 +820,7 @@ const it = {
             title: 'Domande frequenti',
             items: [
                 {
-                    question: 'Quanto costa un sito web a Trapani?',
+                    question: 'Quanto costa un sito web?',
                     answer: 'Dipende da cosa ti serve: poche pagine costano molto meno di un sito con prenotazioni. Dopo la call ti mando un preventivo.',
                 },
                 {
@@ -829,7 +829,7 @@ const it = {
                 },
                 {
                     question: 'Possiamo vederci di persona?',
-                    answer: 'Sì, quando serve. Partiamo da una call per capire il problema, poi ci organizziamo. Mi sposto a Trapani, Marsala, Mazara del Vallo, Alcamo, Erice, Castelvetrano e nel resto della provincia.',
+                    answer: 'Sì, quando serve. Partiamo da una call per capire il problema, poi ci organizziamo.',
                 },
                 {
                     question: 'Devo preparare io testi e foto?',
@@ -845,16 +845,27 @@ const it = {
                 },
             ],
         },
-        booking: {
-            title: 'Parliamone',
-            description:
-                'Una call gratuita di 30 minuti. Mi racconti cosa ti serve e ti dico se posso aiutarti.',
-            formLinkLabel: 'Preferisci scrivere?',
+        contact: {
+            title: 'Contattami',
+            description: 'Scegli come preferisci. Rispondo entro 24 ore.',
+            options: {
+                call: {
+                    label: 'Prenota una call',
+                    detail: 'Un primo incontro online di 30 minuti, gratuito e senza impegno.',
+                },
+                form: {
+                    label: 'Compila il modulo',
+                    detail: 'Descrivi il progetto in poche righe.',
+                },
+                email: { label: 'Scrivi una mail' },
+                whatsapp: {
+                    label: 'Scrivi su WhatsApp',
+                    detail: 'Si apre la chat.',
+                    message: 'Buongiorno Francesco, vorrei parlarti di un progetto.',
+                },
+            },
         },
         form: {
-            title: 'Oppure scrivimi',
-            intro: 'Bastano due righe. Rispondo entro 24 ore.',
-            emailLead: 'La mia email è',
             success: {
                 title: 'Messaggio ricevuto.',
                 body: 'Ti rispondo entro 24 ore.',
@@ -867,7 +878,7 @@ const it = {
         privacy: {
             eyebrow: 'Informativa',
             title: 'Informativa sulla privacy',
-            updated: 'Ultimo aggiornamento: 2 dicembre 2026',
+            updated: 'Ultimo aggiornamento: 23 dicembre 2026',
             intro: 'Questa pagina spiega quali dati personali raccolgo quando usi la pagina dedicata ai servizi web per Trapani e provincia, perché li uso e quali sono i tuoi diritti, ai sensi del Regolamento UE 2016/679 (GDPR).',
             backLabel: 'Torna alla pagina',
             contactLead: 'Per qualsiasi richiesta scrivi a',
@@ -886,8 +897,9 @@ const it = {
                     ],
                     items: [
                         'Modulo di contatto: nome, indirizzo email, nome dell’azienda (facoltativo), tipo di esigenza e testo del messaggio. Il messaggio mi arriva via email tramite il servizio Resend.',
-                        'Prenotazione della call: nome, email e le informazioni che inserisci nel calendario di Cal.com, che si carica all’interno della pagina.',
-                        'Dati di navigazione e statistiche: pagine visitate e azioni compiute (ad esempio il clic su “Prenota una call”), rilevati con Google Analytics e Vercel Analytics solo se accetti i cookie di analisi.',
+                        'Prenotazione della call: nome, email e le informazioni che inserisci nel calendario di Cal.com, che si carica nella pagina solo se scegli di prenotare.',
+                        'Email e WhatsApp: se scegli di scrivermi così, ricevo il tuo indirizzo o numero e quello che mi scrivi.',
+                        'Dati di navigazione e statistiche: pagine visitate e azioni compiute (ad esempio il clic su “Contattami”), rilevati con Google Analytics e Vercel Analytics solo se accetti i cookie di analisi.',
                     ],
                 },
                 {
@@ -907,6 +919,7 @@ const it = {
                         'Vercel, per l’hosting della pagina (e per Vercel Analytics, solo con consenso).',
                         'Resend, per l’invio via email dei messaggi del modulo.',
                         'Cal.com, per le prenotazioni.',
+                        'WhatsApp (Meta), solo se scegli di scrivermi lì.',
                         'Google, per Google Analytics, solo con consenso.',
                     ],
                 },
@@ -929,7 +942,7 @@ const it = {
                     title: 'Cookie e consenso',
                     paragraphs: [
                         'Uso un cookie tecnico, chiamato analytics_consent, per ricordare la tua scelta. Google Analytics e Vercel Analytics si attivano solo se accetti. Puoi cambiare idea in qualsiasi momento da “Impostazioni privacy” in fondo alla pagina.',
-                        'Il calendario di prenotazione è un servizio di Cal.com incorporato nella pagina: quando si carica, Cal.com può ricevere il tuo indirizzo IP e informazioni sul browser e usare propri cookie tecnici.',
+                        'Il calendario di prenotazione è un servizio di Cal.com incorporato nella pagina: si carica solo quando apri “Prenota una call” e, da quel momento, Cal.com può ricevere il tuo indirizzo IP e informazioni sul browser e usare propri cookie tecnici.',
                     ],
                 },
                 {
@@ -1147,12 +1160,12 @@ const en: SiteContent = {
                 'Digital consulting, business websites, web applications, and automation for turning visits, workflows, and ideas into measurable outcomes.',
         },
         landing: {
-            title: 'Websites in Trapani - Francesco Cipolla, freelance developer',
+            title: 'Websites and apps in Trapani and its province - Francesco Cipolla',
             description:
-                'I build websites, web apps, and mobile apps for shops, practices, restaurants, and B&Bs in Trapani and its province. Free first call.',
+                'I design and build websites, apps, and AI solutions for companies and professionals in Trapani and its province.',
         },
         landingPrivacy: {
-            title: 'Privacy notice - Web developer in Trapani',
+            title: 'Privacy notice - Francesco Cipolla',
             description:
                 'How I handle personal data collected through the contact form, bookings, and analytics tools on the page dedicated to Trapani and its province.',
         },
@@ -1435,15 +1448,14 @@ const en: SiteContent = {
     },
     landing: {
         nav: {
-            cta: 'Book a call',
+            cta: 'Get in touch',
         },
         footer: {
-            note: 'Freelance web developer for Trapani and its province.',
             rights: 'All rights reserved.',
             privacy: 'Privacy notice',
         },
         seo: {
-            name: 'Francesco Cipolla, freelance web developer in Trapani',
+            name: 'Francesco Cipolla, freelance web developer in Trapani and its province',
             description:
                 'Websites, web apps, mobile apps, AI integration, and automation for local businesses, professional practices, hospitality venues, and startups in Trapani and its province. Remote or on site.',
             serviceTypes: [
@@ -1455,12 +1467,11 @@ const en: SiteContent = {
             ],
         },
         hero: {
-            eyebrow: 'Trapani and province',
-            title: 'I build websites and apps for businesses in Trapani.',
-            lead: 'I’m Francesco Cipolla, a freelance developer. You deal with me directly, from the first call to launch.',
-            ctaBook: 'Book a call',
+            eyebrow: 'Trapani and its province',
+            title: 'I design and build websites, apps, and AI solutions for businesses.',
+            lead: 'I support companies and professionals through the whole process: analysis, design, development, and support after launch.',
+            ctaContact: 'Get in touch',
             ctaWork: 'See my work',
-            microcopy: '30 minutes, free.',
         },
         proof: {
             eyebrow: 'I’ve worked on projects for',
@@ -1519,7 +1530,7 @@ const en: SiteContent = {
         profile: {
             title: 'About me',
             description:
-                'I’ve been building for the web for more than 8 years. I’ve worked on the FIFA+ and CHILI streaming platforms and delivered over 20 projects.',
+                'I’m Francesco Cipolla, a computer engineer and freelance developer. In more than 8 years on the web I’ve worked on the FIFA+ and CHILI streaming platforms and delivered over 20 projects.',
             imageAlt: 'Francesco Cipolla, freelance web developer',
             imageCaption: 'Francesco Cipolla',
         },
@@ -1527,7 +1538,7 @@ const en: SiteContent = {
             title: 'Common questions',
             items: [
                 {
-                    question: 'How much does a website in Trapani cost?',
+                    question: 'How much does a website cost?',
                     answer: 'It depends on what you need: a few pages cost much less than a site with bookings. I send you a quote after the call.',
                 },
                 {
@@ -1536,7 +1547,7 @@ const en: SiteContent = {
                 },
                 {
                     question: 'Can we meet in person?',
-                    answer: 'Yes, when it’s needed. We start with a call to understand the problem, then we arrange it. I travel to Trapani, Marsala, Mazara del Vallo, Alcamo, Erice, Castelvetrano, and the rest of the province.',
+                    answer: 'Yes, when it’s needed. We start with a call to understand the problem, then we arrange it.',
                 },
                 {
                     question: 'Do I need to prepare texts and photos?',
@@ -1552,16 +1563,27 @@ const en: SiteContent = {
                 },
             ],
         },
-        booking: {
-            title: 'Let’s talk',
-            description:
-                'A free 30-minute call. You tell me what you need and I tell you whether I can help.',
-            formLinkLabel: 'Prefer to write?',
+        contact: {
+            title: 'Get in touch',
+            description: 'Choose what suits you. I reply within 24 hours.',
+            options: {
+                call: {
+                    label: 'Book a call',
+                    detail: 'A first 30-minute online meeting, free and with no commitment.',
+                },
+                form: {
+                    label: 'Fill in the form',
+                    detail: 'Describe the project in a few lines.',
+                },
+                email: { label: 'Send an email' },
+                whatsapp: {
+                    label: 'Message me on WhatsApp',
+                    detail: 'Opens the chat.',
+                    message: 'Hi Francesco, I’d like to talk to you about a project.',
+                },
+            },
         },
         form: {
-            title: 'Or write to me',
-            intro: 'A couple of lines is enough. I reply within 24 hours.',
-            emailLead: 'My email is',
             success: {
                 title: 'Message received.',
                 body: 'I’ll reply within 24 hours.',
@@ -1574,7 +1596,7 @@ const en: SiteContent = {
         privacy: {
             eyebrow: 'Notice',
             title: 'Privacy notice',
-            updated: 'Last updated: 2 December 2026',
+            updated: 'Last updated: 23 December 2026',
             intro: 'This page explains which personal data I collect when you use the page dedicated to web services for Trapani and its province, why I use it, and what your rights are, under Regulation (EU) 2016/679 (GDPR).',
             backLabel: 'Back to the page',
             contactLead: 'For any request, write to',
@@ -1591,8 +1613,9 @@ const en: SiteContent = {
                     paragraphs: ['I only collect what you give me or what the page needs to work:'],
                     items: [
                         'Contact form: name, email address, company name (optional), type of need, and the text of your message. The message reaches me by email through the Resend service.',
-                        'Call booking: name, email, and the details you enter in the Cal.com calendar, which loads inside the page.',
-                        'Browsing data and statistics: pages visited and actions taken (for example clicking “Book a call”), collected with Google Analytics and Vercel Analytics only if you accept analytics cookies.',
+                        'Call booking: name, email, and the details you enter in the Cal.com calendar, which loads in the page only if you choose to book.',
+                        'Email and WhatsApp: if you choose to write to me this way, I receive your address or number and what you write.',
+                        'Browsing data and statistics: pages visited and actions taken (for example clicking “Get in touch”), collected with Google Analytics and Vercel Analytics only if you accept analytics cookies.',
                     ],
                 },
                 {
@@ -1612,6 +1635,7 @@ const en: SiteContent = {
                         'Vercel, for hosting the page (and for Vercel Analytics, only with consent).',
                         'Resend, for delivering form messages by email.',
                         'Cal.com, for bookings.',
+                        'WhatsApp (Meta), only if you choose to write to me there.',
                         'Google, for Google Analytics, only with consent.',
                     ],
                 },
@@ -1634,7 +1658,7 @@ const en: SiteContent = {
                     title: 'Cookies and consent',
                     paragraphs: [
                         'I use one technical cookie, called analytics_consent, to remember your choice. Google Analytics and Vercel Analytics only run if you accept. You can change your mind at any time from “Privacy settings” at the bottom of the page.',
-                        'The booking calendar is a Cal.com service embedded in the page: when it loads, Cal.com may receive your IP address and browser information and use its own technical cookies.',
+                        'The booking calendar is a Cal.com service embedded in the page: it loads only when you open “Book a call”, and from then on Cal.com may receive your IP address and browser information and use its own technical cookies.',
                     ],
                 },
                 {

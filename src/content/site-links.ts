@@ -11,4 +11,7 @@ export const siteLinks = {
     email: 'info@francescocipolla.com',
     linkedin: 'https://www.linkedin.com/in/francesco-cipolla-41768411b',
     github: 'https://github.com/cipollafrancesco',
+    /** International format, digits only (e.g. `393331234567`). While empty, the
+     *  landing's WhatsApp option is not rendered. */
+    whatsapp: '' as string,
 } as const
